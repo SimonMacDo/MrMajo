@@ -1,0 +1,179 @@
+<!doctype html><html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f3e9">
+<title>Mr Majo · Teacher Diagnostics</title>
+<style>
+:root{--cream:#f8f3e9;--paper:#fffdfa;--teal:#236f78;--ink:#273743;--muted:#60727a;--line:#d9e3dd;--green:#2e7855;--amber:#ad6a3c;--red:#a94946}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Trebuchet MS',Verdana,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e49a4a;outline-offset:2px}.shell{max-width:1260px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.top a{font-weight:900;color:var(--teal)}h1{font-size:clamp(30px,4.8vw,44px);margin:16px 0 10px;letter-spacing:-1px}h2{font-size:21px}.lead{max-width:900px;line-height:1.55;font-size:17px;color:var(--muted)}.panel{border-radius:18px;background:var(--paper);border:1px solid var(--line);padding:22px;margin:15px 0}.buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.btn{border-radius:11px;border:1.5px solid #b7d0c6;background:white;padding:10px 13px;font-weight:900;min-height:43px;color:var(--ink)}.btn.main{background:var(--teal);border-color:var(--teal);color:white}.btn.danger{color:var(--red)}.note{font-size:13px;line-height:1.6;color:var(--muted)}.warning{background:#ffefe3;padding:13px;border-radius:11px;font-size:13px;color:#80522f;line-height:1.5}.status{font-size:13px;font-weight:900;color:var(--teal);margin-top:8px;min-height:18px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{border-radius:12px;background:#e7f1ed;padding:13px}.card strong{display:block;font-size:29px;color:var(--teal)}.card span{font-size:12px;font-weight:900;color:#416a6b}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.group{background:#f2f5f0;border-radius:11px;padding:15px}.group strong{font-size:27px;display:block}.group small{color:var(--muted);font-weight:900}.scroll{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:13px}table{width:100%;min-width:930px;border-collapse:collapse;text-align:left;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:11px;vertical-align:top}th{background:#e8f3ee;color:#35646a;font-size:12px}tr:last-child td{border-bottom:0}.score{border-radius:8px;padding:5px 8px;display:inline-block;font-weight:900;white-space:nowrap}.score.good{background:#e1f1e4;color:#2d7047}.score.watch{background:#fff0df;color:#8d5626}.score.help{background:#fce4e1;color:#9c443f}.score.partial{background:#efefeb;color:#6b7878}.advice{font-weight:900;color:#815033;line-height:1.4}.section{margin-top:25px}.details{margin-top:10px;background:#fff;border:1px solid var(--line);padding:14px;border-radius:11px}.details summary{color:var(--teal);font-weight:900;cursor:pointer}.empty{padding:20px;color:var(--muted);text-align:center}.footer{font-size:12px;color:var(--muted);text-align:center;padding:10px}@media(max-width:730px){.shell{padding:11px}.panel{padding:15px}.cards,.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div class="shell">
+<header class="top"><a href="hub.html">✳ Maths with Mr Majo</a><a href="checkin.html">Pupil check-in</a></header>
+<h1>Where is each pupil struggling?</h1>
+<p class="lead">Import pupils' first-attempt maths check-in files. See patterns in the choice of operation, recognising when a ten is crossed, and calculating with and without crossing.</p>
+<section class="panel"><h2>Import class results</h2>
+<div class="buttons"><input type="file" id="files" accept=".csv,text/csv" multiple aria-label="Pupil result CSV files"><button id="import" class="btn main">Import files</button></div>
+<p class="note">Pupils download a CSV at the end of their check-in. Select several files together. Nothing is uploaded to GitHub or another server. Files are stored only in this browser after importing.</p>
+<div id="status" class="status" role="status"></div>
+<div class="buttons"><button id="summary" class="btn">Download summary CSV</button><button id="all" class="btn">Download all first attempts</button><button id="clear" class="btn danger">Clear local data</button></div>
+<p class="warning"><b>Privacy:</b> Use pupil codes instead of names. This is not a central or encrypted pupil database. Protect this teacher device and the CSV downloads; follow your school's data-handling rules. Each pupil's device must transfer its CSV to the teacher for class-wide analysis.</p>
+</section>
+<section class="panel"><h2>Class overview</h2>
+<div class="cards"><div class="card"><strong id="pupils">0</strong><span>Pupils</span></div><div class="card"><strong id="finished">0</strong><span>Completed 12 questions</span></div><div class="card"><strong id="attempts">0</strong><span>First attempts</span></div><div class="card"><strong id="percent">—</strong><span>Answer accuracy</span></div></div>
+<h2 class="section">Pupils who may need reteaching</h2><div class="grid" id="groups"></div>
+<p class="note">Flagged when a pupil answered 0–1 out of 3 questions correctly in a skill. Two out of three indicates monitoring; three out of three is encouraging but too small a sample to establish mastery. Only complete check-ins count towards these group totals.</p>
+</section>
+<section class="panel"><h2>Individual next steps</h2>
+<p class="note">Only each pupil's most recent check-in appears in the table. Expand a pupil below to inspect every first response.</p>
+<div class="scroll" id="table"><div class="empty">Import result files to see patterns.</div></div>
+<div id="details"></div>
+</section><footer class="footer">Formative assessment only · No pupil data stored in GitHub · No automatic cross-device sync</footer>
+</div><script>
+(function(){"use strict";
+const $=id=>document.getElementById(id);
+const STORE="mrmajo.teacher.v1";
+const FIELDS=["version","pupil","runId","date","questionId","skill","a","b","operation","crosses","expected","chosenOperation","chosenCross","firstAnswer","operationCorrect","crossCorrect","answerCorrect","seconds"];
+const SKILLS={an:"Add · no crossing",ac:"Add · crossing",sn:"Subtract · no crossing",sc:"Subtract · crossing"};
+let records=[];
+function html(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function bool(s){return s==="true"?true:s==="false"?false:null;}
+function normalize(raw){
+ const r={...raw};
+ for(const k of ["version","a","b","expected","firstAnswer","seconds"])r[k]=Number(r[k]);
+ for(const k of ["crosses","chosenCross","operationCorrect","crossCorrect","answerCorrect"])r[k]=bool(r[k]);
+ return r;
+}
+function valid(r){
+ if(r.version!==1||!(/^[A-Z0-9_-]{2,12}$/.test(r.pupil||""))||!(/^[a-zA-Z0-9-]{5,40}$/.test(r.runId||""))||!(/^Q(0[1-9]|1[0-2])$/.test(r.questionId||""))||!SKILLS[r.skill])return false;
+ if(!["add","sub"].includes(r.operation)||!["add","sub"].includes(r.chosenOperation)||isNaN(Date.parse(r.date)))return false;
+ for(const k of ["a","b","expected","firstAnswer","seconds"])if(!Number.isInteger(r[k])||r[k]<0||r[k]>9999)return false;
+ for(const k of ["crosses","chosenCross","operationCorrect","crossCorrect","answerCorrect"])if(typeof r[k]!=="boolean")return false;
+ const expected=r.operation==="add"?r.a+r.b:r.a-r.b;
+ const crosses=r.operation==="add"?(r.a%10+r.b%10>=10):(r.a%10<r.b%10);
+ const type=(r.operation==="add"?"a":"s")+(crosses?"c":"n");
+ return expected===r.expected&&expected>=0&&expected<=100&&r.crosses===crosses&&r.skill===type&&r.operationCorrect===(r.chosenOperation===r.operation)&&r.crossCorrect===(r.chosenCross===r.crosses)&&r.answerCorrect===(r.firstAnswer===r.expected);
+}
+function read(){
+ try{const v=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(v)?v.filter(valid):[];}
+ catch(err){$("status").textContent="Browser storage is unavailable.";return [];}
+}
+function save(){
+ try{localStorage.setItem(STORE,JSON.stringify(records));return true;}
+ catch(err){$("status").textContent="Could not save browser data. Export all results now.";return false;}
+}
+function parseCSV(text){
+ text=text.replace(/^\uFEFF/,"");
+ const result=[];let row=[],value="",quoted=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(quoted){
+   if(ch==='"'&&text[i+1]==='"'){value+='"';i++;}
+   else if(ch==='"')quoted=false;
+   else value+=ch;
+  }else if(ch==='"')quoted=true;
+  else if(ch===","){row.push(value);value="";}
+  else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(value);if(row.some(x=>x!==""))result.push(row);row=[];value="";}
+  else value+=ch;
+ }
+ if(quoted)throw Error("Invalid quoted CSV field");
+ if(value!==""||row.length){row.push(value);result.push(row);}
+ return result;
+}
+function importText(text){
+ const rows=parseCSV(text);if(rows.length<2)throw Error("No question records");
+ const header=rows.shift();if(FIELDS.some(k=>!header.includes(k)))throw Error("Not a Mr Majo check-in file");
+ const seen=new Set(records.map(key));let added=0,skipped=0;
+ for(const values of rows){
+  if(values.length!==header.length){skipped++;continue;}
+  const raw={};header.forEach((k,i)=>raw[k]=values[i]);
+  const r=normalize(raw);
+  if(!valid(r)){skipped++;continue;}
+  if(seen.has(key(r)))continue;
+  seen.add(key(r));records.push(r);added++;
+ }
+ return {added,skipped};
+}
+function key(r){return r.pupil+"|"+r.runId+"|"+r.questionId;}
+function latest(){
+ const runs={};
+ for(const r of records){
+  if(!runs[r.pupil])runs[r.pupil]={};
+  if(!runs[r.pupil][r.runId])runs[r.pupil][r.runId]=[];
+  runs[r.pupil][r.runId].push(r);
+ }
+ const result={};
+ for(const pupil of Object.keys(runs)){
+  const choices=Object.values(runs[pupil]);
+  const mostRecent=rs=>Math.max(...rs.map(r=>Date.parse(r.date)));
+  choices.sort((a,b)=>mostRecent(b)-mostRecent(a));
+  result[pupil]=choices[0].slice().sort((a,b)=>a.questionId.localeCompare(b.questionId));
+ }
+ return result;
+}
+function sc(rs,skill){const part=rs.filter(r=>r.skill===skill);return {correct:part.filter(r=>r.answerCorrect).length,total:part.length};}
+function score(correct,total,expected=3){
+ if(!total)return '<span class="score partial">—</span>';
+ const cls=total<expected?"partial":correct<=1?"help":correct===2?"watch":"good";
+ return '<span class="score '+cls+'">'+correct+"/"+total+'</span>';
+}
+function rate(rs,field){return rs.filter(r=>r[field]).length+"/"+rs.length;}
+function advice(rs){
+ if(rs.length<12)return "Complete the check-in before interpreting the pattern.";
+ if(rs.filter(r=>r.operationCorrect).length<9)return "Practise identifying addition or subtraction from a story.";
+ if(rs.filter(r=>r.crossCorrect).length<9)return "Recognise when the ones will cross a ten.";
+ const ideas=[["sc","Bridge backwards through a ten with counters and number lines."],["ac","Bridge forwards by splitting the number being added."],["sn","Practise subtracting ones without crossing a ten."],["an","Practise adding ones without crossing a ten."]];
+ const weak=ideas.find(([k])=>sc(rs,k).correct<=1);
+ if(weak)return weak[1];
+ const watch=ideas.find(([k])=>sc(rs,k).correct===2);
+ if(watch)return "Recheck "+SKILLS[watch[0]].toLowerCase()+" using another example.";
+ return "No clear difficulty detected in this sample. Extend and recheck.";
+}
+function draw(){
+ const data=latest(),pupils=Object.keys(data).sort(),current=pupils.flatMap(k=>data[k]),complete=pupils.filter(p=>data[p].length===12);
+ $("pupils").textContent=pupils.length;$("finished").textContent=complete.length;$("attempts").textContent=current.length;
+ $("percent").textContent=current.length?Math.round(current.filter(r=>r.answerCorrect).length/current.length*100)+"%":"—";
+ $("groups").innerHTML=Object.keys(SKILLS).map(k=>'<div class="group"><strong>'+complete.filter(p=>sc(data[p],k).correct<=1).length+'</strong><small>'+html(SKILLS[k])+'</small></div>').join("");
+ if(!pupils.length){$("table").innerHTML='<div class="empty">Import result files to see patterns.</div>';$("details").innerHTML="";return;}
+ let content='<table><thead><tr><th>Pupil</th><th>Progress</th><th>+ No crossing</th><th>+ Crossing</th><th>− No crossing</th><th>− Crossing</th><th>Operation choice</th><th>Crossing choice</th><th>Priority</th></tr></thead><tbody>';
+ for(const pupil of pupils){
+  const rs=data[pupil];
+  content+='<tr><td><b>'+html(pupil)+'</b></td><td>'+rs.length+'/12</td>';
+  for(const k of ["an","ac","sn","sc"]){const s=sc(rs,k);content+='<td>'+score(s.correct,s.total)+'</td>';}
+  content+='<td>'+rate(rs,"operationCorrect")+'</td><td>'+rate(rs,"crossCorrect")+'</td><td class="advice">'+html(advice(rs))+'</td></tr>';
+ }
+ $("table").innerHTML=content+'</tbody></table>';
+ let details='<h2 class="section">Question-by-question evidence</h2>';
+ for(const pupil of pupils){
+  const rs=data[pupil];
+  details+='<div class="details"><details><summary>'+html(pupil)+' · '+rs.filter(r=>r.answerCorrect).length+'/'+rs.length+' answers correct</summary><div class="scroll"><table><thead><tr><th>Q</th><th>Calculation</th><th>Skill</th><th>Operation chosen</th><th>Crossing chosen</th><th>First answer</th><th>Expected</th></tr></thead><tbody>';
+  for(const r of rs){
+   details+='<tr><td>'+html(r.questionId)+'</td><td>'+r.a+' '+(r.operation==="add"?"+":"−")+' '+r.b+'</td><td>'+html(SKILLS[r.skill])+'</td><td>'+html(r.chosenOperation)+' '+(r.operationCorrect?"✓":"✗")+'</td><td>'+(r.chosenCross?"Yes":"No")+' '+(r.crossCorrect?"✓":"✗")+'</td><td>'+r.firstAnswer+' '+(r.answerCorrect?"✓":"✗")+'</td><td>'+r.expected+'</td></tr>';
+  }
+  details+='</tbody></table></div></details></div>';
+ }
+ $("details").innerHTML=details;
+}
+function cell(v){const s=String(v===undefined?"":v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function exportFile(name,columns,values){
+ const data=[columns,...values].map(row=>row.map(cell).join(",")).join("\r\n");
+ const blob=new Blob(["\uFEFF"+data],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportSummary(){
+ const pupils=latest();
+ const header=["Pupil code","Questions answered","Correct answers","Operation choice","Crossing choice","Addition no crossing","Addition crossing","Subtraction no crossing","Subtraction crossing","Suggested next step"];
+ const data=Object.keys(pupils).sort().map(code=>{
+  const rs=pupils[code],parts=["an","ac","sn","sc"].map(k=>{const s=sc(rs,k);return s.correct+"/"+s.total;});
+  return [code,rs.length,rs.filter(r=>r.answerCorrect).length,rate(rs,"operationCorrect"),rate(rs,"crossCorrect"),...parts,advice(rs)];
+ });
+ exportFile("mrmajo-teacher-summary.csv",header,data);
+}
+$("import").onclick=async()=>{
+ const files=$("files").files;if(!files.length){$("status").textContent="Choose one or more pupil CSV files.";return;}
+ let added=0,skipped=0,fail=[];
+ for(const f of files)try{const result=importText(await f.text());added+=result.added;skipped+=result.skipped;}catch(e){fail.push(f.name+": "+e.message);}
+ save();draw();$("status").textContent=added+" new question records imported; "+skipped+" invalid rows skipped. "+fail.join(" ");
+ $("files").value="";
+};
+$("summary").onclick=exportSummary;
+$("all").onclick=()=>exportFile("mrmajo-all-first-attempts.csv",FIELDS,records.map(r=>FIELDS.map(k=>r[k])));
+$("clear").onclick=()=>{if(!confirm("Remove stored diagnostic data from this browser? Export a backup first."))return;records=[];try{localStorage.removeItem(STORE);}catch(e){}draw();$("status").textContent="This browser's stored records were cleared.";};
+records=read();draw();
+})();
+</script></body></html>
