@@ -100,6 +100,7 @@
  .toplinks #voices{padding:6px 8px;font-size:12px}
  .voice-panel{top:calc(100% + 3px);padding:12px;max-height:calc(100dvh - 45px)}
 }
+.bridge-work{min-height:0}.bridge-path{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap;margin:21px 0 18px}.bridge-num{font-weight:900;font-size:clamp(23px,2.9vw,38px);background:#fff;padding:8px 11px;border:2px solid #c1d6cf;border-radius:12px}.bridge-hop{font-weight:900;color:#7b4c9e;font-size:18px;white-space:nowrap}.bridge-equation{font-size:clamp(22px,2.5vw,30px);text-align:center;font-weight:900;color:#186b70;background:#e1f0ec;padding:11px;border-radius:11px}.bridge-work .math-caption{margin-top:15px}@media(min-width:800px) and (max-height:800px) and (orientation:landscape){.bridge-path{margin:9px 0 12px}.bridge-num{padding:4px 7px;font-size:26px}.bridge-equation{padding:7px;font-size:23px}.bridge-work .math-caption{margin-top:8px}}@media(max-width:690px){.bridge-work{order:0}.bridge-num{font-size:22px}.bridge-hop{font-size:16px}}
 </style>
 </head>
 <body>
@@ -127,9 +128,18 @@ const activities={
 'sub-no':{name:'Subtraction without exchanging',type:'sub',story:false,pairs:[[58,24],[76,32],[69,45],[85,43],[94,71],[67,26]]},
 'sub-ex':{name:'Subtraction with exchanging',type:'sub',story:false,pairs:[[52,27],[63,38],[71,45],[83,56],[64,29],[92,47]]},
 'add-story':{name:'Addition word problems',type:'add',story:true,pairs:[[24,13],[35,22],[26,17],[46,32],[48,16],[59,23]]},
+'hogwarts':{name:'Mr Majo’s Magical Maths · Crossing a Ten',type:'add',story:true,pairs:[[28,7],[37,6],[46,8],[58,5],[69,4],[75,9]]},
 'sub-story':{name:'Subtraction word problems',type:'sub',story:true,pairs:[[58,24],[52,27],[76,32],[63,38],[71,45],[85,43]]}
 };
 const stories={
+'hogwarts':[
+['At Hogwarts, Mr Majo had ','28',' Bertie Bott’s Every Flavour Beans. Hermione gave him ','7',' more beans. ','How many beans does Mr Majo have altogether?','beans'],
+['Hagrid was looking after ','37',' owls. Another ','6',' owls arrived. ','How many owls were there altogether?','owls'],
+['Hermione collected ','46',' spell cards. Neville gave her ','8',' more. ','How many spell cards did Hermione have in all?','spell cards'],
+['Ron had ','58',' Chocolate Frogs. Harry gave him ','5',' more. ','How many Chocolate Frogs did Ron have altogether?','Chocolate Frogs'],
+['Luna counted ','69',' floating candles in the Great Hall. Another ','4',' candles lit up. ','How many candles were glowing altogether?','candles'],
+['Mr Majo found ','75',' potion bottles. Professor McGonagall brought him ','9',' more. ','How many potion bottles did Mr Majo have in total?','potion bottles']
+],
 'add-story':[
 ['There are ','24',' red apples and ','13',' green apples in a basket. ','How many apples are there altogether?','apples'],
 ['A class has ','35',' picture books and ','22',' storybooks. ','How many books are there in all?','books'],
@@ -148,7 +158,7 @@ const stories={
 ]};
 const cfg=activities[act]||activities['add-no'];
 let q=0,step=0,remaining=45,paused=false,interval=null,answers={},focus=false,finished=false;
-const stepnames=['Have a go','Find the maths','Set up columns',cfg.type==='add'?'Add the ones':'Subtract the ones',cfg.type==='add'?'Add the tens':'Subtract the tens','Check together'];
+const stepnames=act==='hogwarts'?['Have a go','Find the maths','Find the next ten','Split the number','Jump to the ten','Finish and check']:['Have a go','Find the maths','Set up columns',cfg.type==='add'?'Add the ones':'Subtract the ones',cfg.type==='add'?'Add the tens':'Subtract the tens','Check together'];
 const dur=[45,10,14,17,15,17];
 function problem(){const [a,b]=cfg.pairs[q];return{a,b,result:cfg.type==='add'?a+b:a-b,exchange:cfg.type==='add'?(a%10+b%10>=10):(a%10<b%10)}}
 function question(marked){const p=problem();if(!cfg.story) return `<div class="example">${p.a} ${cfg.type==='add'?'+':'−'} ${p.b} = ?</div>`;const s=stories[act][q];return `<p class="prompt ${step>=2?'compact':''}">${s[0]}<span class="${marked?'circle':''}">${s[1]}</span>${s[2]}<span class="${marked?'circle':''}">${s[3]}</span>${s[4]}<span class="${marked?'question-marked':''}">${s[5]}</span></p>`}
@@ -160,16 +170,26 @@ ${tChange?`<span class="borrowT">${subT}</span><span class="borrowO">${subO}</sp
 <span class="op">${adding?'+':'−'}</span><span class="line"></span>
 <span class="digit answerT">${step>=4?tensResult:'?'}</span><span class="digit answerO">${step>=3?onesResult:'?'}</span></div>
 <div class="math-caption">${tChange?'We exchanged one ten for ten ones.':adding&&p.exchange&&step>=3?'Exchange ten ones for one ten.':'Tens on the left · Ones on the right'}</div></div>`}
-function tips(){const p=problem(),a=p.a,b=p.b,aa=a%10,bb=b%10,at=Math.floor(a/10),bt=Math.floor(b/10);if(step===0)return `Have a go on your mini-whiteboard. Explain your thinking.`;
+function bridge(){const p=problem(),take=10-p.a%10,nextTen=p.a+take,left=p.b-take;
+return `<div class="work bridge-work"><h3>Bridge to the next ten</h3><div class="bridge-path" aria-label="Number line jumps"><span class="bridge-num">${p.a}</span><span class="bridge-hop">+${step>=3?take:'?'}</span><span class="bridge-num">${nextTen}</span><span class="bridge-hop">+${step>=5?left:'?'}</span><span class="bridge-num">${step>=5?p.result:'?'}</span></div><div class="bridge-equation">${step>=3?`${p.b} = ${take} + ${left}`:`How can you split ${p.b}?`}</div><p class="math-caption">${step===2?`The next ten after ${p.a} is ${nextTen}.`:step===3?`Split ${p.b} into ${take} and ${left}.`:step===4?`${p.a} + ${take} = ${nextTen}.`:`${nextTen} + ${left} = ${p.result}.`}</p></div>`;}
+function tips(){const p=problem(),a=p.a,b=p.b,aa=a%10,bb=b%10,at=Math.floor(a/10),bt=Math.floor(b/10);if(act==='hogwarts'){
+if(step===0)return 'Solve the Hogwarts problem on your mini-whiteboard. What do you notice about the ones?';
+if(step===1)return `What are we adding? Write <b>${a} + ${b}</b>. Will we cross a ten?`;
+const take=10-aa,ten=a+take,left=b-take;
+if(step===2)return `Find the next ten after ${a}. How many more do you need to reach ${ten}?`;
+if(step===3)return `Split ${b} into <b>${take} and ${left}</b>. ${take} will take us to ${ten}.`;
+if(step===4)return `Make the next ten: <b>${a} + ${take} = ${ten}</b>.`;
+return `Now add what is left: <b>${ten} + ${left} = ${p.result}</b> ${stories[act][q][6]}. Check that your answer makes sense.`;
+}if(step===0)return `Have a go on your mini-whiteboard. Explain your thinking.`;
 if(step===1)return cfg.story?(cfg.type==='add'?`Are the two amounts being combined? What do we need to find?`:`Did some items go away? What is left?`):`Look at the ones and tens. What operation are we using?`;
 if(step===2)return `Write <b>${a} ${cfg.type==='add'?'+':'−'} ${b}</b> in columns. Keep tens under tens and ones under ones.`;
 if(step===3){if(cfg.type==='add'){let sum=aa+bb;return `${aa} + ${bb} = ${sum}. ${p.exchange?`Exchange 10 ones for 1 ten. Write ${sum%10} in the ones place and carry 1 ten.`:`Write ${sum} in the ones place.`}`;}return p.exchange?`You cannot take ${bb} ones from ${aa} ones. Exchange 1 ten for 10 ones. Now ${aa+10} − ${bb} = ${aa+10-bb}.`:`${aa} − ${bb} = ${aa-bb}. Write ${aa-bb} in the ones place.`}
 if(step===4)return cfg.type==='add'?`Now add the tens: ${at} + ${bt}${p.exchange?' + 1':' '} = ${Math.floor(p.result/10)} tens.`:p.exchange?`You have ${at-1} tens left after exchanging. ${at-1} − ${bt} = ${Math.floor(p.result/10)} tens.`:`Subtract the tens: ${at} − ${bt} = ${Math.floor(p.result/10)} tens.`;
 return `The answer is <b>${p.result}</b>${cfg.story?' '+stories[act][q][6]:''}. Check by using the inverse operation or estimating.`}
 function buildAnswers(){const n=Number($('group').value);const current=answers[q]||{};$('answers').innerHTML=Array.from({length:n},(_,i)=>`<div class="answer"><label for="p${i}">Pupil ${i+1}</label><input type="number" inputmode="numeric" min="0" max="200" id="p${i}" placeholder="?" value="${current[i]??''}" aria-label="Pupil ${i+1} answer"><span id="f${i}">·</span></div>`).join('');for(let i=0;i<n;i++)$('p'+i).addEventListener('input',ev=>{(answers[q]??={})[i]=ev.target.value;$('f'+i).textContent='·';$('f'+i).className='';});}
-function render(){if(q>=cfg.pairs.length){end();return;}finished=false;const p=problem();$('count').textContent=`QUESTION ${q+1} OF ${cfg.pairs.length}`;$('title').textContent=cfg.name;$('stage').textContent=`${step+1} · ${stepnames[step]}`;$('progress').style.width=100*(q+step/6)/cfg.pairs.length+'%';$('remember').textContent=p.exchange?(cfg.type==='add'?'When ones make ten or more, exchange ten ones for one ten.':'When there are not enough ones, exchange one ten for ten ones.'):'Keep tens under tens, and ones under ones.';
+function render(){if(q>=cfg.pairs.length){end();return;}finished=false;const p=problem();$('count').textContent=`QUESTION ${q+1} OF ${cfg.pairs.length}`;$('title').textContent=cfg.name;$('stage').textContent=`${step+1} · ${stepnames[step]}`;$('progress').style.width=100*(q+step/6)/cfg.pairs.length+'%';$('remember').textContent=act==='hogwarts'?'Split the number you are adding. First bridge to the next ten, then add what is left.':p.exchange?(cfg.type==='add'?'When ones make ten or more, exchange ten ones for one ten.':'When there are not enough ones, exchange one ten for ten ones.'):'Keep tens under tens, and ones under ones.';
 const intro=`${question(step>=1)}<div class="tip ${step===1?'soft':step===5?'warm':''}">${tips()}</div>`;
-$('board').innerHTML=step>=2?`<div class="split"><div>${intro}</div>${column()}</div>`:intro;
+$('board').innerHTML=step>=2?`<div class="split"><div>${intro}</div>${act==='hogwarts'?bridge():column()}</div>`:intro;
 $('previous').disabled=q===0&&step===0;$('next').textContent=step===5?'Next question →':'Show next step →';$('message').textContent=step===5?'Compare your calculation with the worked solution.':'Talk about your answer with the group.';buildAnswers();showTimer();}
 function resetTimer(){remaining=step===0?Number($('pace').value):dur[step];showTimer()}
 function showTimer(){const t=Math.max(0,Math.ceil(remaining));$('clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('clock').classList.toggle('urgent',t<=10&&!paused);$('timerlabel').textContent=paused?'Paused':'Next step in';$('play').textContent=paused?'▶ Play':'⏸ Pause';}
