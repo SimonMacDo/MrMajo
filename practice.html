@@ -84,11 +84,33 @@
  .controls{margin-top:3px}
 }
 
+/* Voice options overlay: it does not consume any of the Chromebook teaching area. */
+.top{position:relative}
+.voice-panel{position:absolute;top:calc(100% + 5px);right:0;z-index:30;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow-y:auto;background:var(--paper);padding:18px;border:2px solid #b4cec6;border-radius:15px;box-shadow:0 12px 32px rgba(21,50,54,.24);text-align:left}
+.voice-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}
+.voice-heading strong{font-size:17px}
+.voice-heading button{border:1px solid var(--line);border-radius:9px;background:white;font-size:23px;line-height:1;width:34px;height:32px;cursor:pointer}
+.voice-panel label{display:block;font-size:12px;font-weight:900;color:#536a70;margin-bottom:6px}
+.voice-panel select{width:100%;min-height:41px;border:1.5px solid #b4c9c1;border-radius:9px;background:white;color:var(--ink);font-size:14px;font-weight:750;padding:7px}
+.voice-actions{display:flex;gap:10px;margin-top:11px}
+.voice-actions .btn{width:100%}
+.voice-panel p{font-size:12px;line-height:1.45;color:var(--muted);margin:11px 0 0}
+@media(max-width:690px){.voice-panel{right:0;padding:13px}.toplinks #voices{padding:8px 7px}}
+@media (min-width:800px) and (max-height:800px) and (orientation:landscape){
+ .toplinks #voices{padding:6px 8px;font-size:12px}
+ .voice-panel{top:calc(100% + 3px);padding:12px;max-height:calc(100dvh - 45px)}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><a class="brand" href="hub.html"><span>＋ −</span> Maths with Mr Majo</a><div class="toplinks"><button id="focus" class="linkbtn" type="button" aria-pressed="false">⛶ Focus view</button><button id="voice" class="linkbtn" type="button">🔊 Read aloud</button><a class="linkbtn" href="hub.html">← Choose activity</a></div></header>
+<header class="top"><a class="brand" href="hub.html"><span>＋ −</span> Maths with Mr Majo</a><div class="toplinks"><button id="focus" class="linkbtn" type="button" aria-pressed="false">⛶ Focus view</button><button id="voice" class="linkbtn" type="button">🔊 Read aloud</button><button id="voices" class="linkbtn" type="button" aria-expanded="false" aria-controls="voice-panel">🎙 Voices</button><a class="linkbtn" href="hub.html">← Choose activity</a></div><div class="voice-panel hidden" id="voice-panel" role="group" aria-label="Choose a read aloud voice">
+<div class="voice-heading"><strong>Choose a reading voice</strong><button type="button" id="voice-close" aria-label="Close voice settings">×</button></div>
+<label for="voice-choice">English voice on this device</label>
+<select id="voice-choice" aria-label="Read aloud voice"><option value="default">Device default</option></select>
+<div class="voice-actions"><button type="button" class="btn primary" id="voice-preview">▶ Preview voice</button></div>
+<p id="voice-hint">Available voices depend on your Chromebook or iPad. British English voices appear first when available.</p>
+</div></header>
 <div class="hero"><div><div class="eyebrow" id="count">QUESTION 1 OF 6</div><h1 id="title">Addition without exchanging</h1></div><div class="meta"><div class="choices"><label for="group">Pupils</label><select id="group"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div><div class="choices"><label for="pace">Thinking time</label><select id="pace"><option value="30">30 sec</option><option value="45" selected>45 sec</option><option value="60">60 sec</option><option value="90">90 sec</option></select></div></div></div>
 <div class="bar"><div id="progress"></div></div>
 <div class="stage"><span class="stepname" id="stage">1 · Have a go</span><div class="timer"><span id="timerlabel">Next step in</span><span id="clock" class="clock">0:45</span></div></div>
@@ -156,7 +178,56 @@ function prev(){if(step>0)step--;else if(q>0){q--;step=5;}resetTimer();render()}
 function check(){let correct=0,attempted=0;const p=problem();for(let i=0;i<Number($('group').value);i++){const el=$('p'+i);if(!el?.value.trim())continue;attempted++;const ok=Number(el.value)===p.result;correct+=ok?1:0;const mark=$('f'+i);mark.textContent=ok?'✓':'↻';mark.className=ok?'good':'bad';} $('message').textContent=attempted===0?'Try an answer on a mini-whiteboard, or type it here.':correct===attempted?`${correct} correct! Tell a partner how you checked.`:`${correct} correct out of ${attempted}. Check the ones and tens and try again.`;}
 function end(){finished=true;clearInterval(interval);$('progress').style.width='100%';$('count').textContent='SESSION COMPLETE';$('stage').textContent='✓ Finished';$('clock').textContent='✓';$('timerlabel').textContent='Well done';$('board').innerHTML=`<div class="end"><h2>⭐ Great teamwork!</h2><p>You completed six ${cfg.type==='add'?'addition':'subtraction'} questions. Can you explain the method to someone else?</p><div class="done-actions"><button class="btn primary" id="again">Practise again ↻</button><a class="btn" href="hub.html">Choose another activity →</a></div></div>`;$('again').onclick=()=>{q=0;step=0;answers={};finished=false;paused=false;resetTimer();render();interval=setInterval(tick,1000)};$('previous').disabled=true;$('next').disabled=true;$('play').disabled=true;$('check').disabled=true;$('answers').innerHTML='';}
 function tick(){if(paused||finished||document.hidden)return;remaining--;if(remaining<=0)next();else showTimer()}
-function speak(){if(!('speechSynthesis'in window)){$('message').textContent='Read aloud is not supported on this browser.';return;}speechSynthesis.cancel();const p=problem(),context=cfg.story?stories[act][q].slice(0,6).join(''):`${p.a} ${cfg.type==='add'?'plus':'minus'} ${p.b}.`;const note=step===0?`Have a go. ${context}`:tips().replace(/<[^>]*>/g,'').replace(/&[^;]+;/g,' ');const u=new SpeechSynthesisUtterance(note);u.lang='en-GB';u.rate=.8;speechSynthesis.speak(u);}
+const speechOK=('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+const VOICE_PREF='mrmajo.maths.voice';
+let englishVoices=[];
+function voiceKey(v){return v.voiceURI+' | '+v.name+' | '+v.lang;}
+function voiceLocale(lang){const code=lang.toLowerCase().replace('_','-');if(code.startsWith('en-gb'))return 'English (UK)';if(code.startsWith('en-au'))return 'English (Australia)';if(code.startsWith('en-us'))return 'English (US)';if(code.startsWith('en-ie'))return 'English (Ireland)';if(code.startsWith('en-nz'))return 'English (New Zealand)';return 'English';}
+function storedVoice(){try{return localStorage.getItem(VOICE_PREF)||''}catch(e){return '';}}
+function populateVoices(){
+ const list=$('voice-choice');if(!speechOK){list.disabled=true;$('voice-preview').disabled=true;$('voice-hint').textContent='This device does not support browser read aloud.';return;}
+ const current=list.value, wanted=storedVoice();
+ englishVoices=window.speechSynthesis.getVoices().filter(v=>/^en(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>{
+  const rank=v=>/^en[-_]GB/i.test(v.lang)?0:/^en[-_]AU/i.test(v.lang)?1:/^en[-_]US/i.test(v.lang)?2:3;
+  return rank(a)-rank(b)||a.name.localeCompare(b.name);
+ });
+ list.replaceChildren();
+ const fallback=document.createElement('option');fallback.value='default';fallback.textContent='Device default';list.append(fallback);
+ englishVoices.forEach(v=>{const item=document.createElement('option');item.value=voiceKey(v);item.textContent=voiceLocale(v.lang)+' — '+v.name;list.append(item);});
+ const possible=[current,wanted,englishVoices.find(v=>/^en[-_]GB/i.test(v.lang))?voiceKey(englishVoices.find(v=>/^en[-_]GB/i.test(v.lang))):'','default'];
+ list.value=possible.find(k=>k && Array.from(list.options).some(o=>o.value===k))||'default';
+ $('voice-hint').textContent=englishVoices.length?'Choose a voice and press Preview. Voices vary by device; your choice is saved on this device.':'No English voices are listed yet. Device default may still work. Try Preview.';
+}
+function say(text){
+ if(!speechOK){$('message').textContent='Read aloud is not supported on this browser.';return;}
+ const selection=$('voice-choice').value;
+ const chosen=englishVoices.find(v=>voiceKey(v)===selection);
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ if(chosen){utterance.voice=chosen;utterance.lang=chosen.lang;}else utterance.lang='en-GB';
+ utterance.rate=.82;
+ window.speechSynthesis.speak(utterance);
+}
+function speak(){
+ const p=problem(),context=cfg.story?stories[act][q].slice(0,6).join(''):`${p.a} ${cfg.type==='add'?'plus':'minus'} ${p.b}.`;
+ const note=step===0?`Have a go. ${context}`:tips().replace(/<[^>]*>/g,'').replace(/&[^;]+;/g,' ');
+ say(note);
+}
+function toggleVoicePanel(open){
+ $('voice-panel').classList.toggle('hidden',!open);
+ $('voices').setAttribute('aria-expanded',String(open));
+ if(open){populateVoices();$('voice-choice').focus();}else $('voices').focus();
+}
+$('voices').onclick=()=>toggleVoicePanel($('voice-panel').classList.contains('hidden'));
+$('voice-close').onclick=()=>toggleVoicePanel(false);
+$('voice-choice').onchange=()=>{try{localStorage.setItem(VOICE_PREF,$('voice-choice').value)}catch(e){}};
+$('voice-preview').onclick=()=>say('Hello, mathematicians. Let us work it out together. Twenty-four plus thirteen. Start with the ones.');
+if(speechOK){
+ populateVoices();
+ if(window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',populateVoices);
+}else{$('voice').disabled=true;$('voices').disabled=true;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('voice-panel').classList.contains('hidden'))toggleVoicePanel(false);});
+document.addEventListener('pointerdown',e=>{if(!$('voice-panel').classList.contains('hidden')&&!$('voice-panel').contains(e.target)&&e.target!==$('voices')){$('voice-panel').classList.add('hidden');$('voices').setAttribute('aria-expanded','false');}});
 $('next').onclick=next;$('previous').onclick=prev;$('check').onclick=check;$('play').onclick=()=>{paused=!paused;showTimer()};$('group').onchange=buildAnswers;$('pace').onchange=()=>{if(step===0)resetTimer()};$('focus').onclick=()=>{focus=!focus;document.body.classList.toggle('focus',focus);$('focus').textContent=focus?'▣ Show answers':'⛶ Focus view';$('focus').setAttribute('aria-pressed',String(focus));};$('voice').onclick=speak;document.addEventListener('visibilitychange',()=>{if(document.hidden){paused=true;showTimer()}});document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();if(e.key===' '){e.preventDefault();paused=!paused;showTimer()}});
 $('title').textContent=cfg.name;resetTimer();render();interval=setInterval(tick,1000);
 })();
