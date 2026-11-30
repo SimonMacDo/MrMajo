@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f3e9">
+<title>Mr Majo's Maths Adventures · Year 2</title>
+<style>
+:root{--cream:#f8f3e9;--paper:#fffdfa;--ink:#273743;--muted:#5a7075;--teal:#236f78;--mint:#e1f1ef;--orange:#b96334;--peach:#fff0e4;--purple:#694d93;--lilac:#f1eafd;--line:#d9e3dd;--green:#28754f;--red:#a94946}
+*{box-sizing:border-box}body{font-family:'Trebuchet MS',Verdana,Arial,sans-serif;background:var(--cream);color:var(--ink);margin:0;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ec9d50;outline-offset:3px}button:disabled{opacity:.46;cursor:default}.hidden{display:none!important}.shell{max-width:1260px;margin:auto;padding:17px 20px 34px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.brand{font-weight:900;color:var(--teal);font-size:19px;text-decoration:none}.top a{color:var(--teal)}.navlink{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:900}.eyebrow{color:var(--purple);text-transform:uppercase;font-size:12px;font-weight:900;letter-spacing:1.2px}.headline{font-size:clamp(31px,5vw,52px);line-height:1.12;letter-spacing:-1.4px;margin:8px 0 10px}.lead{max-width:800px;color:var(--muted);font-size:17px;line-height:1.48;margin:0 0 22px}.pickpanel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;margin-bottom:16px;box-shadow:0 8px 25px #2f51440c}.pickpanel h2{margin:0 0 14px;font-size:22px}.themegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.themecard{border:2px solid var(--line);border-radius:14px;background:white;display:flex;align-items:center;gap:12px;text-align:left;padding:13px;min-height:84px;color:var(--ink)}.themecard[aria-pressed=true]{border-color:var(--teal);background:var(--mint);box-shadow:inset 0 0 0 1px var(--teal)}.themeicon{display:grid;place-items:center;min-width:48px;height:48px;border-radius:13px;background:#f1edf8;font-size:29px}.themelabel{font-weight:900;font-size:16px;display:block}.themehelp{font-size:12px;display:block;color:var(--muted);margin-top:3px;line-height:1.3}.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.mode{border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:12px 8px;min-height:91px;text-align:center;font-weight:900;line-height:1.32;font-size:14px}.mode span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:5px}.mode[aria-pressed=true]{background:var(--lilac);border-color:#9d82c0}.setupfoot{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-top:17px}.setrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.setrow label{font-size:13px;font-weight:900}.select{background:white;border:1.5px solid #b7cec6;border-radius:9px;padding:9px;color:var(--ink);font-weight:800}.btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;min-height:43px;color:var(--ink);font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.large{font-size:17px;padding:15px 21px}.btn.soft{background:var(--mint)}.fine{font-size:12px;color:var(--muted);line-height:1.5}.activitybar{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin:7px 0 10px}.activitybar h1{font-size:clamp(22px,3.3vw,34px);margin:5px 0;line-height:1.18}.activityactions{display:flex;gap:8px;flex-wrap:wrap}.activityactions .btn{font-size:13px;padding:9px 11px}.progress{height:8px;border-radius:30px;overflow:hidden;background:#e5e4dc;margin:9px 0 12px}.progress div{height:100%;width:0;background:var(--teal);transition:width .25s ease}.stagebar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-bottom:11px}.stagepill{border-radius:99px;padding:9px 13px;background:var(--mint);color:#14646c;font-weight:900;font-size:14px}.clock{background:#eee8dc;border-radius:30px;padding:8px 12px;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}.clock.urgent{background:#ffe2d4;color:#963f36}.layout{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:16px}.maincard,.sidecard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 25px #2f51440c}.maincard{min-height:405px}.sidecard{padding:17px;height:fit-content}.sidecard h2{font-size:18px;margin:0 0 7px}.sidecard p{color:var(--muted);font-size:12px;line-height:1.48;margin:0 0 12px}.problemtype{font-weight:900;font-size:12px;letter-spacing:1.25px;color:var(--purple);text-transform:uppercase}.story{font-size:clamp(23px,3vw,36px);font-weight:900;line-height:1.46;margin:12px 0 18px;letter-spacing:-.3px;max-width:940px}.story.compact{font-size:clamp(20px,2.4vw,27px);line-height:1.4}.story mark{background:#ffedcb;border-radius:6px;padding:0 4px}.tip{border-radius:12px;background:var(--mint);padding:13px 16px;color:#195c61;font-weight:800;font-size:clamp(16px,1.8vw,19px);line-height:1.5;margin-top:16px}.tip.purple{background:var(--lilac);color:var(--purple)}.tip.peach{background:var(--peach);color:#90502d}.decisions{background:#f7f3eb;padding:16px;border:1px solid #e6ddce;border-radius:15px;margin-top:16px}.decisions h3{font-size:16px;margin:0 0 11px}.decisionrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0}.decisionrow strong{font-size:14px;min-width:165px}.decisionrow button{min-width:80px;padding:9px 12px;border-radius:10px;border:2px solid #c9d3ce;background:white;font-weight:900}.decisionrow button[aria-pressed=true]{background:var(--lilac);border-color:var(--purple);color:#5b3e85}.equation{text-align:center;font-size:clamp(32px,5vw,58px);font-weight:900;letter-spacing:1px;margin:14px 0}.worksplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:18px;align-items:start}.worked{background:#f1f8f5;border:2px solid #c7ddd3;border-radius:17px;padding:15px 11px;min-height:225px}.worked h3{text-align:center;color:#23696c;font-size:16px;margin:3px 0 18px}.jumps{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:18px}.jumps b{background:#fff;border:2px solid #b8d5c9;border-radius:10px;padding:10px 12px;font-size:clamp(22px,2.5vw,32px);font-variant-numeric:tabular-nums}.jumps .jump{font-size:17px;font-weight:900;color:var(--purple)}.mathstep{text-align:center;border-radius:11px;background:white;padding:11px 9px;font-weight:900;font-size:clamp(19px,2.4vw,27px);line-height:1.5}.mathcaption{text-align:center;font-size:13px;line-height:1.45;color:#3e6d65;margin-top:13px;font-weight:800}.outcome{font-size:clamp(26px,3vw,38px);font-weight:900;color:var(--green);text-align:center;margin:20px 0}.feedbackbox{border-radius:12px;padding:11px 13px;background:var(--lilac);color:var(--purple);font-weight:850;font-size:14px;line-height:1.5}.answergrid{display:grid;gap:7px;margin:12px 0}.answerrow{display:grid;grid-template-columns:55px 1fr 18px;align-items:center;gap:5px}.answerrow label{font-size:12px;font-weight:900;color:#516a71}.answerrow input{min-width:0;width:100%;border-radius:8px;padding:8px;border:1.5px solid #b8cec6;text-align:center;font-weight:900;font-size:17px}.answerrow span{font-weight:900}.correct{color:var(--green)}.incorrect{color:var(--red)}.controls{display:flex;gap:10px;margin:13px 0;align-items:center}.controls .push{margin-left:auto}.bottomnote{font-size:12px;color:var(--muted);text-align:center;margin-top:17px}.completed{text-align:center;padding:32px 15px}.completed h2{font-size:clamp(28px,4vw,40px)}.completed p{font-size:18px;color:var(--muted);line-height:1.6}.completed .btn{margin:9px 5px}.focus .layout{grid-template-columns:1fr}.focus .sidecard{display:none}.focus .shell{max-width:1440px}
+@media(max-width:1000px){.modes{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:minmax(0,1fr) 220px}.worksplit{grid-template-columns:1fr}.worked{min-height:0}}
+@media(max-width:750px){.themegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.sidecard{order:2}.worksplit{grid-template-columns:1fr}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{padding:13px}.maincard{padding:17px;min-height:340px}.story{font-size:24px}.activitybar h1{font-size:24px}.decisionrow strong{width:100%}.controls{gap:5px}.controls .btn{font-size:12px;padding:9px}.setupfoot .btn{width:100%}}
+@media(max-width:480px){.themegrid{grid-template-columns:1fr}.pickpanel{padding:16px}.themecard{min-height:66px}.headline{font-size:34px}.story{font-size:21px}.story.compact{font-size:19px}.modes{grid-template-columns:1fr 1fr}.mode{font-size:13px}.activityactions .btn{font-size:12px}}
+@media(min-width:800px) and (max-height:640px) and (orientation:landscape){.shell{max-width:1500px;padding:8px 14px}.top{margin-bottom:6px}.activitybar{margin:2px 0 5px}.activitybar h1{font-size:23px;margin:1px}.progress{margin:3px 0 7px}.stagebar{margin-bottom:7px}.maincard{min-height:0;padding:12px}.sidecard{padding:12px}.story{font-size:24px;margin:5px 0 9px;line-height:1.28}.story.compact{font-size:21px}.tip{font-size:16px;padding:9px;margin-top:8px}.worked{min-height:0;padding:9px}.worked h3{margin:0 0 7px;font-size:13px}.jumps{margin:2px 0 9px}.jumps b{font-size:23px;padding:5px}.jumps .jump{font-size:13px}.mathstep{font-size:20px;padding:7px}.mathcaption{margin-top:5px}.controls{margin:6px 0}.worksplit{grid-template-columns:minmax(0,1fr) 290px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><a class="brand" href="hub.html">✳ Maths with Mr Majo</a><a class="navlink" href="hub.html">← All maths activities</a></header>
+<section id="choose">
+ <div class="eyebrow">Year 2 · New adventures</div>
+ <h1 class="headline">Choose your maths adventure</h1>
+ <p class="lead">Pick a world, then a maths challenge. Solve each story on a mini-whiteboard, decide which operation to use, and discover the worked method step by step.</p>
+ <div class="pickpanel"><h2>1 · Choose a world</h2><div class="themegrid" id="themegrid"></div></div>
+ <div class="pickpanel"><h2>2 · Choose your challenge</h2>
+  <div class="modes" id="modes">
+   <button class="mode" data-mode="an" type="button">Addition<span>Without crossing a ten</span></button>
+   <button class="mode" data-mode="ac" type="button">Addition<span>Crossing a ten</span></button>
+   <button class="mode" data-mode="sn" type="button">Subtraction<span>Without crossing a ten</span></button>
+   <button class="mode" data-mode="sc" type="button">Subtraction<span>Crossing a ten</span></button>
+   <button class="mode" data-mode="mixed" type="button">🎲 Mixed mystery<span>Add or subtract? Cross or not?</span></button>
+  </div>
+  <div class="setupfoot">
+   <div class="setrow">
+    <label for="group">Pupils <select class="select" id="group"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+    <label for="pace">Thinking time <select class="select" id="pace"><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
+    <label><input id="autoplay" type="checkbox" checked> Auto-reveal steps</label>
+   </div>
+   <button type="button" class="btn primary large" id="start">Start adventure →</button>
+  </div>
+  <p class="fine" style="margin:13px 0 0">Focused modes: 6 questions. Mixed mystery: 8 questions, exactly two of each skill. No pupil details or scores are saved or sent anywhere.</p>
+ </div>
+</section>
+<section id="session" class="hidden" aria-label="Maths adventure">
+ <div class="activitybar"><div><div class="eyebrow" id="count">Question 1</div><h1 id="sessiontitle">Maths Adventure</h1></div><div class="activityactions"><button class="btn" id="read" type="button">🔊 Read aloud</button><button class="btn" id="focus" type="button" aria-pressed="false">⛶ Focus</button><button class="btn" id="back" type="button">⚙ Choose again</button></div></div>
+ <div class="progress" aria-label="Adventure progress"><div id="progress"></div></div>
+ <div class="stagebar"><span class="stagepill" id="stage">1 · Have a go</span><span class="clock" id="clock">0:45</span></div>
+ <div class="layout"><div>
+   <main class="maincard" id="board" aria-live="polite"></main>
+   <div class="controls"><button class="btn" id="previous">← Previous</button><button class="btn" id="pause">⏸ Pause</button><span class="push"></span><button class="btn primary" id="next">Show next step →</button></div>
+  </div>
+  <aside class="sidecard"><h2>Everyone has a go</h2><p>Try your own answer first. Check your answers at the final step.</p><div id="answers" class="answergrid"></div><button class="btn primary" type="button" id="check" style="width:100%">Check answers ✓</button><p id="checking" style="margin:12px 0 0">Talk together: What maths do we need?</p></aside>
+ </div>
+ <p class="bottomnote">Explain your thinking · You can pause, go back, or use the read-aloud button · No results are uploaded</p>
+</section>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var THEMES=[
+{id:"minecraft",name:"Minecraft",icon:"⛏️",desc:"Diamonds, blocks and crafting",scenes:[
+["Alex","diamonds","found","traded"],["Steve","emeralds","collected","spent"],["Alex","wooden blocks","picked up","used"],["Steve","torches","crafted","placed"],["Alex","iron ingots","mined","traded"],["Steve","redstone pieces","found","used"],["Alex","gold nuggets","collected","spent"],["Steve","arrows","found","used"]]},
+{id:"hogwarts",name:"Hogwarts",icon:"🪄",desc:"Spells, beans and house points",scenes:[
+["Harry","Bertie Bott's Every Flavour Beans","received","ate"],["Hermione","spell cards","collected","used"],["Ron","Chocolate Frogs","received","gave away"],["Neville","potion ingredients","found","used"],["Luna","floating candles","spotted","put away"],["Harry","house points","earned","lost"],["Hermione","quills","collected","shared"],["Mr Majo","potion bottles","found","used"]]},
+{id:"space",name:"Space Rescue",icon:"🚀",desc:"Planets, fuel and alien rescues",scenes:[
+["Captain Nova","fuel cells","collected","used"],["The astronauts","star maps","found","packed away"],["Captain Nova","space crystals","discovered","used"],["The robot","metal parts","collected","used"],["The space crew","oxygen packs","received","used"],["Captain Nova","meteor samples","collected","stored"],["The space crew","emergency lights","found","installed"],["The robot","spare batteries","received","used"]]},
+{id:"football",name:"Football Championship",icon:"⚽",desc:"Teams, goals and match day",scenes:[
+["The coach","training cones","collected","packed away"],["The captain","football cards","received","gave away"],["The club","match tickets","received","gave away"],["The coach","water bottles","collected","used"],["The team","training bibs","received","packed away"],["The coach","footballs","found","put away"],["The club","supporter flags","received","gave away"],["The team","medals","received","handed out"]]},
+{id:"pirates",name:"Pirate Treasure Hunt",icon:"🏴‍☠️",desc:"Gold coins and island mysteries",scenes:[
+["Captain Redbeard","gold coins","found","spent"],["The pirates","pearls","collected","traded"],["Captain Blue","treasure maps","found","lost"],["The crew","silver coins","discovered","spent"],["Captain Redbeard","rubies","collected","traded"],["The pirates","ship supplies","received","used"],["Captain Blue","gold rings","found","gave away"],["The crew","shells","collected","traded"]]},
+{id:"hongkong",name:"Hong Kong Adventure",icon:"⛴️",desc:"Ferries, trams and local wildlife",scenes:[
+["The Star Ferry crew","tickets","collected","checked"],["The tram conductor","ticket stubs","collected","put away"],["The market stallholder","oranges","received","sold"],["The beach team","shells","collected","returned"],["The hiking group","trail markers","found","put away"],["The nature club","bird photographs","collected","shared"],["The harbour team","safety ropes","received","used"],["The park helpers","seed packets","collected","planted"]]}
+];
+var MATH={
+an:[[34,5],[63,4],[42,6],[71,8],[25,3],[82,7],[54,2],[31,6]],
+ac:[[28,7],[46,8],[37,6],[58,5],[69,4],[75,9],[24,8],[86,7]],
+sn:[[47,3],[89,5],[67,4],[58,6],[94,2],[76,5],[83,2],[69,4]],
+sc:[[52,6],[75,8],[63,7],[42,5],[81,9],[94,6],[71,4],[51,4]]
+};
+var MODES={an:"Addition · Without crossing",ac:"Addition · Crossing a ten",sn:"Subtraction · Without crossing",sc:"Subtraction · Crossing a ten",mixed:"Mixed Mystery Challenge"};
+var choice={theme:"hogwarts",mode:"mixed"},session=null,questionIndex=0,step=0,remaining=45,paused=false,clockInterval=null,answers={},predictions={},feedback={},focused=false;
+var STAGES=["Have a go","Find the maths","Look at the ones","Show the strategy","Work it out","Check together"];
+var TIMES=[45,11,14,16,15,18];
+function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function selectedTheme(){return THEMES.find(function(t){return t.id===choice.theme;})||THEMES[1];}
+function selectedMode(){return MODES[choice.mode]?choice.mode:"mixed";}
+function themeButtons(){
+var grid=$("themegrid");grid.innerHTML="";
+THEMES.forEach(function(t){
+var btn=document.createElement("button");btn.type="button";btn.className="themecard";btn.setAttribute("aria-pressed",String(t.id===choice.theme));
+btn.innerHTML='<span class="themeicon" aria-hidden="true">'+t.icon+'</span><span><span class="themelabel">'+escapeHtml(t.name)+'</span><span class="themehelp">'+escapeHtml(t.desc)+'</span></span>';
+btn.onclick=function(){choice.theme=t.id;refreshChoices();};grid.appendChild(btn);
+});
+}
+function refreshChoices(){
+themeButtons();document.querySelectorAll("[data-mode]").forEach(function(button){button.setAttribute("aria-pressed",String(button.dataset.mode===choice.mode));});
+}
+document.querySelectorAll("[data-mode]").forEach(function(button){button.onclick=function(){choice.mode=button.dataset.mode;refreshChoices();};});
+function skillFor(i,mode){return mode==="mixed"?["an","sn","ac","sc","an","sc","ac","sn"][i]:mode;}
+function buildProblems(mode,themeId){
+var index=THEMES.findIndex(function(t){return t.id===themeId;});if(index<0)index=1;
+var n=mode==="mixed"?8:6,used={an:0,ac:0,sn:0,sc:0},problems=[];
+for(var i=0;i<n;i++){
+var skill=skillFor(i,mode),pair=MATH[skill][(index+used[skill])%MATH[skill].length];used[skill]++;
+var type=skill.charAt(0)==="a"?"add":"sub",cross=skill.charAt(1)==="c";
+var a=pair[0],b=pair[1],answer=type==="add"?a+b:a-b;
+problems.push({a:a,b:b,answer:answer,type:type,cross:cross,skill:skill,scene:THEMES[index].scenes[i]});
+}
+return problems;
+}
+function current(){return session.questions[questionIndex];}
+function makeStory(p,marked){
+var who=escapeHtml(p.scene[0]),items=escapeHtml(p.scene[1]),gain=escapeHtml(p.scene[2]),loss=escapeHtml(p.scene[3]);
+var a=marked?"<mark>"+p.a+"</mark>":String(p.a),b=marked?"<mark>"+p.b+"</mark>":String(p.b);
+return who+" had "+a+" "+items+". "+who+" "+(p.type==="add"?gain+" "+b+" more "+items:loss+" "+b+" "+items)+". How many "+items+" "+(p.type==="add"?"are there now?":"were left?");
+}
+function opSign(p){return p.type==="add"?"+":"−";}
+function yesNo(b){return b?"Yes":"No";}
+function predictionContent(p){
+var choiceNow=predictions[questionIndex]||{};
+var op=choiceNow.type,cross=choiceNow.cross;
+return '<div class="decisions"><h3>Mr Majo’s thinking check</h3><div class="decisionrow"><strong>Are we adding or subtracting?</strong><button type="button" data-predict="add" aria-pressed="'+(op==="add")+'">Add +</button><button type="button" data-predict="sub" aria-pressed="'+(op==="sub")+'">Subtract −</button></div><div class="decisionrow"><strong>Will we cross a ten?</strong><button type="button" data-cross="yes" aria-pressed="'+(cross===true)+'">Yes</button><button type="button" data-cross="no" aria-pressed="'+(cross===false)+'">No</button></div><p class="fine" style="margin-bottom:0">Talk to your group. The calculation is revealed in the next step.</p></div>';
+}
+function predictionSummary(p){
+var guess=predictions[questionIndex]||{},chosen=guess.type===undefined||guess.cross===undefined?"You can compare your choices with the maths.":((guess.type===p.type&&guess.cross===p.cross)?"You predicted both correctly!":"Check your prediction and explain what changed.");
+return '<div class="feedbackbox">Operation: <b>'+(p.type==="add"?"Addition":"Subtraction")+'</b> · Crossing a ten: <b>'+yesNo(p.cross)+'</b><br>'+chosen+'</div>';
+}
+function strategy(p,s){
+var a=p.a,b=p.b,ones=a%10,tens=a-ones,add=p.type==="add",cross=p.cross;
+var anchor=add?a+(10-ones):tens,first=add?anchor-a:ones,left=b-first;
+var sign=add?"+":"−",jump=add?"+":"−";
+if(!cross){
+ var onesAnswer=add?ones+b:ones-b;
+ var caption=s===2?"Focus on the ones.":s===3?"Work out the ones.":s===4?"Keep the tens unchanged.":"Put tens and ones together.";
+ var main=s===2?ones+" "+sign+" "+b+" = ?":s===3?ones+" "+sign+" "+b+" = "+onesAnswer:s===4?tens+" + "+onesAnswer+" = "+p.answer:a+" "+sign+" "+b+" = "+p.answer;
+ return '<div class="worked"><h3>No need to cross a ten</h3><div class="mathstep">'+main+'</div><p class="mathcaption">'+caption+'</p></div>';
+}
+var displayA=String(a),displayM=s>=3?String(first):"?",displayAnchor=String(anchor),displayLeft=s>=5?String(left):"?",displayEnd=s>=5?String(p.answer):"?";
+var equation=s===2?(add?"How far to the next ten?":"How far back to the ten?"):
+ s===3?(b+" = "+first+" + "+left):
+ s===4?(a+" "+sign+" "+first+" = "+anchor):
+ anchor+" "+sign+" "+left+" = "+p.answer;
+var caption=s===2?"Find the nearest ten in the direction you are moving.":s===3?"Split the number to make the first jump.":s===4?"Make the first jump to the ten.":"Make the second jump to find the answer.";
+return '<div class="worked"><h3>'+(add?"Bridge to the next ten":"Bridge back to the ten")+'</h3><div class="jumps"><b>'+displayA+'</b><span class="jump">'+jump+displayM+'</span><b>'+displayAnchor+'</b><span class="jump">'+jump+displayLeft+'</span><b>'+displayEnd+'</b></div><div class="mathstep">'+equation+'</div><p class="mathcaption">'+caption+'</p></div>';
+}
+function tip(p,s){
+if(s===0)return "Have a go on your mini-whiteboard. Decide whether to add or subtract, and whether you will cross a ten.";
+if(s===1)return "What happened in the story? Write the calculation and compare it with your prediction.";
+if(s===2)return p.cross?"Look at the ones. Which ten will you reach first?":"Look at the ones. Can you work them out without crossing a ten?";
+if(s===3)return p.cross?"Split "+p.b+" into two parts: one part reaches the ten.":"Calculate the ones first. Keep the tens and ones separate.";
+if(s===4)return p.cross?"Make your first jump to the ten.":"Keep the tens the same and add them to your new ones.";
+return "The answer is "+p.answer+" "+p.scene[1]+". Check using the opposite operation.";
+}
+function draw(){
+if(!session)return;
+if(questionIndex>=session.questions.length){finish();return;}
+var p=current(),n=session.questions.length;
+$("count").textContent="QUESTION "+(questionIndex+1)+" OF "+n;
+$("sessiontitle").textContent=session.theme.name+" · "+MODES[session.mode];
+$("stage").textContent=(step+1)+" · "+STAGES[step];
+$("progress").style.width=(100*(questionIndex+step/6)/n)+"%";
+$("previous").disabled=questionIndex===0&&step===0;
+$("next").textContent=step===5?(questionIndex===n-1?"Finish adventure →":"Next question →"):"Show next step →";
+var tag=step===0?"READ · THINK · DISCUSS":step===1?"FIND THE MATHS":"SHOW YOUR METHOD";
+var problem='<div class="problemtype">'+tag+'</div><p class="story '+(step>=2?"compact":"")+'">'+makeStory(p,step>=1)+'</p>';
+var addendum="";
+if(step===0){addendum=predictionContent(p);}
+else if(step===1){addendum='<div class="equation">'+p.a+' '+opSign(p)+' '+p.b+' = ?</div>'+predictionSummary(p);}
+else{
+ var example=strategy(p,step);
+ addendum='<div class="worksplit"><div><div class="equation">'+p.a+' '+opSign(p)+' '+p.b+' = '+(step>=5?p.answer:"?")+'</div><div class="tip '+(step===5?"peach":"")+'">'+escapeHtml(tip(p,step))+'</div></div>'+example+'</div>';
+}
+$("board").innerHTML=step>=2?'<div>'+problem+'</div>'+addendum:problem+addendum+'<div class="tip '+(step===1?"purple":"")+'">'+escapeHtml(tip(p,step))+'</div>';
+if(step===0)wirePredictions();
+buildAnswerInputs();
+$("check").disabled=step<5;
+$("checking").textContent=step<5?"The answer stays hidden until the final step.":(feedback[questionIndex]||"Compare each answer with the worked solution.");
+resetTimeDisplay();
+}
+function wirePredictions(){
+document.querySelectorAll("[data-predict]").forEach(function(btn){btn.onclick=function(){(predictions[questionIndex]||(predictions[questionIndex]={})).type=btn.dataset.predict;document.querySelectorAll("[data-predict]").forEach(function(b){b.setAttribute("aria-pressed",String(b===btn));});};});
+document.querySelectorAll("[data-cross]").forEach(function(btn){btn.onclick=function(){(predictions[questionIndex]||(predictions[questionIndex]={})).cross=btn.dataset.cross==="yes";document.querySelectorAll("[data-cross]").forEach(function(b){b.setAttribute("aria-pressed",String(b===btn));});};});
+}
+function buildAnswerInputs(){
+$("answers").innerHTML="";
+var n=Number($("group").value),r=answers[questionIndex]||[];
+for(var i=0;i<n;i++){
+ var line=document.createElement("div");line.className="answerrow";
+ var label=document.createElement("label");label.textContent="Pupil "+(i+1);
+ var input=document.createElement("input");input.type="number";input.inputMode="numeric";input.min="0";input.max="100";input.setAttribute("aria-label","Pupil "+(i+1)+" answer");input.value=r[i]===undefined?"":r[i];input.id="answer"+i;label.htmlFor=input.id;
+ var mark=document.createElement("span");mark.textContent="·";
+ (function(index,el){el.addEventListener("input",function(){(answers[questionIndex]||(answers[questionIndex]=[]))[index]=el.value;feedback[questionIndex]=null;mark.textContent="·";});})(i,input);
+ line.appendChild(label);line.appendChild(input);line.appendChild(mark);$("answers").appendChild(line);
+}
+}
+function checkAnswers(){
+if(!session||step<5)return;
+var r=answers[questionIndex]||[],right=current().answer,count=0,attempts=0;
+document.querySelectorAll(".answerrow").forEach(function(row,i){
+ var mark=row.querySelector("span"),val=r[i];
+ if(val===undefined||String(val).trim()===""){mark.textContent="·";mark.className="";return;}
+ attempts++;var good=Number(val)===right;count+=good?1:0;mark.textContent=good?"✓":"×";mark.className=good?"correct":"incorrect";
+});
+feedback[questionIndex]=attempts?count+" of "+attempts+" entered answers are correct.":"No answers entered yet.";
+$("checking").textContent=feedback[questionIndex];
+}
+function resetTimeDisplay(){
+var t=Math.max(0,remaining);
+$("clock").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+$("clock").classList.toggle("urgent",t<=10&&!paused);
+$("pause").textContent=paused?"▶ Play":"⏸ Pause";
+}
+function resetTimer(){remaining=step===0?Number($("pace").value):TIMES[step];resetTimeDisplay();}
+function advance(){
+if(!session||$("session").classList.contains("hidden"))return;
+if(step<5)step++;else {questionIndex++;step=0;}
+if(questionIndex>=session.questions.length){finish();return;}
+resetTimer();draw();
+}
+function backStep(){if(!session)return;if(step>0)step--;else if(questionIndex>0){questionIndex--;step=5;}resetTimer();draw();}
+function finish(){
+clearInterval(clockInterval);clockInterval=null;
+$("count").textContent="ADVENTURE COMPLETE";$("stage").textContent="✓ Well done";$("progress").style.width="100%";$("clock").textContent="✓";$("previous").disabled=true;$("next").disabled=true;
+$("board").innerHTML='<div class="completed"><div style="font-size:55px">🏆</div><h2>Adventure complete!</h2><p>You solved '+session.questions.length+' '+session.theme.name+' maths problems. You thought about the operation and whether you crossed a ten.</p><button class="btn primary" type="button" id="again">Try again</button><button class="btn" type="button" id="newworld">Choose another adventure</button></div>';
+$("again").onclick=function(){start();};$("newworld").onclick=function(){chooseAgain();};$("check").disabled=true;$("checking").textContent="Great teamwork.";
+}
+function stopClock(){if(clockInterval){clearInterval(clockInterval);clockInterval=null;}}
+function start(){
+stopClock();session={theme:selectedTheme(),mode:selectedMode(),questions:buildProblems(selectedMode(),choice.theme)};
+questionIndex=0;step=0;answers={};predictions={};feedback={};paused=!$("autoplay").checked;
+$("choose").classList.add("hidden");$("session").classList.remove("hidden");$("next").disabled=false;
+var params=new URLSearchParams();params.set("theme",choice.theme);params.set("mode",choice.mode);
+try{history.replaceState(null,"","adventures.html?"+params.toString());}catch(e){}
+resetTimer();draw();clockInterval=setInterval(function(){
+ if(paused||document.hidden||$("session").classList.contains("hidden"))return;
+ remaining--;
+ if(remaining<=0)advance();else resetTimeDisplay();
+},1000);
+window.scrollTo(0,0);
+}
+function chooseAgain(){
+stopClock();session=null;focused=false;document.body.classList.remove("focus");$("focus").setAttribute("aria-pressed","false");$("focus").textContent="⛶ Focus";$("session").classList.add("hidden");$("choose").classList.remove("hidden");try{history.replaceState(null,"","adventures.html");}catch(e){}window.scrollTo(0,0);
+}
+function speak(){
+if(!session||!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;
+var p=current(),spoken=p.scene[0]+" had "+p.a+" "+p.scene[1]+". "+p.scene[0]+" "+(p.type==="add"?p.scene[2]+" "+p.b+" more "+p.scene[1]:p.scene[3]+" "+p.b+" "+p.scene[1])+". How many "+p.scene[1]+(p.type==="add"?" are there now?":" were left?");
+if(step>0)spoken+=" "+p.a+" "+(p.type==="add"?"plus":"minus")+" "+p.b+". "+tip(p,step);
+window.speechSynthesis.cancel();var utter=new SpeechSynthesisUtterance(spoken);
+var voices=window.speechSynthesis.getVoices(),v=voices.find(function(v){return /^en[-_]GB/i.test(v.lang);})||voices.find(function(v){return /^en/i.test(v.lang);});
+if(v){utter.voice=v;utter.lang=v.lang;}else utter.lang="en-GB";utter.rate=.84;window.speechSynthesis.speak(utter);
+}
+$("start").onclick=start;$("back").onclick=chooseAgain;$("next").onclick=advance;$("previous").onclick=backStep;
+$("pause").onclick=function(){paused=!paused;resetTimeDisplay();};$("read").onclick=speak;$("check").onclick=checkAnswers;
+$("focus").onclick=function(){focused=!focused;document.body.classList.toggle("focus",focused);$("focus").textContent=focused?"▣ Show answers":"⛶ Focus";$("focus").setAttribute("aria-pressed",String(focused));};
+$("group").onchange=function(){if(session)buildAnswerInputs();};
+document.addEventListener("keydown",function(e){
+if(!session||$("session").classList.contains("hidden"))return;
+if(["INPUT","SELECT","BUTTON","TEXTAREA"].indexOf(document.activeElement.tagName)>=0)return;
+if(e.key==="ArrowRight"){e.preventDefault();advance();}
+if(e.key==="ArrowLeft"){e.preventDefault();backStep();}
+if(e.key===" "){e.preventDefault();paused=!paused;resetTimeDisplay();}
+});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&session){paused=true;resetTimeDisplay();}});
+var params=new URLSearchParams(location.search),t=params.get("theme"),m=params.get("mode");
+if(THEMES.some(function(x){return x.id===t;}))choice.theme=t;
+if(MODES[m])choice.mode=m;
+refreshChoices();
+if(t&&m&&THEMES.some(function(x){return x.id===t;})&&MODES[m])start();
+})();
+</script>
+</body>
+</html>
