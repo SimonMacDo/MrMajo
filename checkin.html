@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f3e9">
+<title>Mr Majo · Maths Check-in</title>
+<style>
+:root{--cream:#f8f3e9;--paper:#fffdfa;--ink:#273743;--teal:#236f78;--mint:#e1f1ef;--border:#d9e3dd;--muted:#5c6f73;--purple:#694d93;--lilac:#f1eafd;--orange:#bd744e}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:'Trebuchet MS',Verdana,Arial,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #e9a04e;outline-offset:3px}.shell{max-width:890px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}.brand{font-weight:900;color:var(--teal);text-decoration:none;font-size:19px}.nav{color:var(--teal);font-size:13px;font-weight:900}.panel{background:var(--paper);border:1px solid var(--border);border-radius:21px;padding:clamp(20px,4vw,35px);box-shadow:0 10px 30px #274c3a10}.eyebrow{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--purple);font-weight:900}h1{font-size:clamp(30px,5vw,43px);line-height:1.17;letter-spacing:-1px;margin:9px 0 13px}h2{font-size:22px}.lead{font-size:17px;line-height:1.52;color:var(--muted)}.field{display:block;font-weight:900;font-size:15px;margin:16px 0 6px}.input{display:block;width:100%;padding:14px 16px;font-size:22px;max-width:350px;border-radius:12px;border:2px solid #aecdc3;background:white;text-transform:uppercase;font-weight:900;letter-spacing:1.5px}.hint{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0 16px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 17px;border:2px solid var(--border);border-radius:12px;background:white;color:var(--ink);font-weight:900;text-decoration:none}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn:disabled{opacity:.5;cursor:default}.hidden{display:none!important}.status{min-height:22px;font-size:14px;color:#9d443c;font-weight:800}.progress{height:10px;background:#e9e5dc;border-radius:30px;overflow:hidden;margin:15px 0 17px}.progress>div{width:0;height:100%;background:var(--teal);transition:width .2s}.story{font-size:clamp(22px,3.2vw,32px);line-height:1.45;font-weight:900;margin:18px 0 24px}.questionbox{padding:17px;background:#f4f1e9;border-radius:15px;margin:13px 0}.questionbox legend{font-weight:900;font-size:16px;margin-bottom:12px}.choicebar{display:flex;gap:8px;flex-wrap:wrap}.choice{flex:1;min-width:105px;text-align:center;background:#fff;border:2px solid #c3d5cc;border-radius:11px;padding:13px 11px;font-weight:900;color:var(--ink)}.choice[aria-pressed=true]{border-color:var(--purple);background:var(--lilac);color:var(--purple)}fieldset{border:0;padding:0}.answer{font-size:31px;max-width:260px;text-align:center;border:2px solid #aecdc3;background:#fff;border-radius:12px;display:block;padding:10px;margin:12px auto;width:100%;font-weight:900;font-variant-numeric:tabular-nums}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}.step{font-size:12px;color:var(--muted);font-weight:900}.notice{border-radius:12px;padding:15px;background:var(--mint);color:#235e64;line-height:1.5;font-size:14px}.success{font-size:56px;text-align:center}.footer{font-size:12px;text-align:center;color:var(--muted);margin:18px 0}.warning{color:#9d443c;font-weight:900;font-size:13px}.group{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.code{font-size:24px;font-weight:900;letter-spacing:2px;color:var(--teal)}@media(max-width:520px){.shell{padding:13px}.panel{padding:18px}.story{font-size:23px}.top{margin-bottom:13px}.choice{min-width:95px}.controls .btn{width:100%}}
+</style></head><body><div class="shell">
+<header class="top"><a class="brand" href="hub.html">✳ Maths with Mr Majo</a><a class="nav" href="hub.html">← All activities</a></header>
+<section class="panel" id="welcome">
+<div class="eyebrow">Year 2 · Independent maths</div><h1>🧩 Mr Majo's Maths Check-in</h1>
+<p class="lead">Solve 12 short story problems on your own. For each one, choose whether to add or subtract, decide if you will cross a ten, and enter your answer.</p>
+<div class="notice">Do your best. This is not a race. We want to know what you can already do and what you are ready to learn next.</div>
+<label class="field" for="pupil">Enter your pupil code</label><input class="input" id="pupil" placeholder="e.g. P2-07" maxlength="12" autocapitalize="characters" autocomplete="off">
+<p class="hint">Use the code your teacher gives you. Do not enter your name. Your work stays on this device until you export it.</p>
+<button class="btn primary" id="begin" type="button">Start my check-in →</button>
+<div id="welcome-error" class="status" role="status"></div>
+<p class="hint">For accurate results, complete this independently before looking at any worked solutions. No answers are shown during the check-in.</p>
+</section>
+<section class="panel hidden" id="test">
+<div class="eyebrow" id="count">Question 1 of 12</div><div class="progress"><div id="bar"></div></div>
+<div class="story" id="story"></div>
+<fieldset class="questionbox"><legend>1 · What maths do you need?</legend>
+<div class="choicebar"><button type="button" class="choice" data-op="add" aria-pressed="false">Add +</button><button type="button" class="choice" data-op="sub" aria-pressed="false">Subtract −</button></div>
+</fieldset>
+<fieldset class="questionbox"><legend>2 · Will you cross a ten?</legend>
+<div class="choicebar"><button type="button" class="choice" data-cross="yes" aria-pressed="false">Yes</button><button type="button" class="choice" data-cross="no" aria-pressed="false">No</button></div>
+</fieldset>
+<fieldset class="questionbox"><legend>3 · What is your answer?</legend>
+<input type="number" inputmode="numeric" min="0" max="100" step="1" id="answer" class="answer" placeholder="?" aria-label="Your answer">
+</fieldset>
+<div class="controls"><span class="step">First attempts only · No hints</span><button type="button" class="btn primary" id="submit">Save answer →</button></div>
+<div id="question-error" class="status" role="status"></div>
+</section>
+<section class="panel hidden" id="finished">
+<div class="success" aria-hidden="true">🌟</div><h1>Well done!</h1>
+<p class="lead">You have completed the maths check-in. Your teacher can use your responses to plan what to practise next.</p>
+<p class="hint">Your pupil code: <span id="finished-code" class="code"></span></p>
+<div class="notice" id="save-status">Your responses have been saved in this browser. To give the results to your teacher, download the CSV file.</div>
+<div class="group"><button type="button" class="btn primary" id="download">Download my results (.csv)</button><a href="adventures.html" class="btn">Try a maths adventure</a></div>
+<p class="warning">Important: your teacher needs the downloaded file. Results do not automatically travel to another device.</p>
+<button class="btn" type="button" id="new" style="margin-top:12px">Another pupil</button>
+</section>
+<p class="footer">Privacy: pupil codes only · Results stay in this browser · Nothing is sent to GitHub or a remote server</p>
+</div><script>
+(function(){"use strict";
+var KEY="mrmajo.checkin.v1";
+var $=function(id){return document.getElementById(id);};
+var Q=[
+{id:"Q01",skill:"an",a:34,b:5,op:"add",cross:false,story:"The class library had 34 picture books. The teacher added 5 more books. How many books are in the library now?"},
+{id:"Q02",skill:"sn",a:47,b:3,op:"sub",cross:false,story:"At the football club there were 47 footballs. The coach put away 3 footballs. How many were left?"},
+{id:"Q03",skill:"ac",a:28,b:7,op:"add",cross:true,story:"Harry had 28 magical beans. Hermione gave him 7 more. How many beans did Harry have altogether?"},
+{id:"Q04",skill:"sc",a:52,b:6,op:"sub",cross:true,story:"A pirate had 52 gold coins. He spent 6 coins. How many coins were left?"},
+{id:"Q05",skill:"an",a:63,b:4,op:"add",cross:false,story:"An astronaut collected 63 space crystals. She found 4 more. How many crystals did she have now?"},
+{id:"Q06",skill:"sc",a:75,b:8,op:"sub",cross:true,story:"There were 75 passengers on a ferry. At the pier, 8 passengers got off. How many stayed on board?"},
+{id:"Q07",skill:"ac",a:46,b:8,op:"add",cross:true,story:"A Minecraft player had 46 diamonds and found 8 more. How many diamonds were there in total?"},
+{id:"Q08",skill:"sn",a:89,b:5,op:"sub",cross:false,story:"A shop had 89 toy cars. It sold 5 cars. How many were left?"},
+{id:"Q09",skill:"sc",a:63,b:7,op:"sub",cross:true,story:"There were 63 dragon eggs in a cave. A dragon moved 7 eggs away. How many remained?"},
+{id:"Q10",skill:"an",a:42,b:6,op:"add",cross:false,story:"A gardener planted 42 seeds. She planted 6 more. How many seeds did she plant altogether?"},
+{id:"Q11",skill:"sn",a:67,b:4,op:"sub",cross:false,story:"A school had 67 paintbrushes. Four broke. How many brushes could still be used?"},
+{id:"Q12",skill:"ac",a:37,b:6,op:"add",cross:true,story:"Mr Majo had 37 star stickers. A pupil gave him 6 more. How many stickers did he have now?"}
+];
+var pupil="",runId="",records=[],pos=0,op=null,cross=null,started=0,storageOK=true;
+function read(){try{var arr=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(arr)?arr:[];}catch(e){storageOK=false;return [];}}
+function save(rows){try{localStorage.setItem(KEY,JSON.stringify(rows));return true;}catch(e){storageOK=false;return false;}}
+function show(id){["welcome","test","finished"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});}
+function codeOk(c){return /^[A-Z0-9_-]{2,12}$/.test(c);}
+function begin(){
+var code=$("pupil").value.trim().toUpperCase();
+if(!codeOk(code)){$("welcome-error").textContent="Use a pupil code of 2–12 letters, numbers, hyphens or underscores.";return;}
+pupil=code;$("welcome-error").textContent="";
+var saved=read(),same=saved.filter(function(r){return r.pupil===pupil;});
+var latest=same.length?same[same.length-1].runId:null;
+var current=same.filter(function(r){return r.runId===latest;});
+if(current.length&&current.length<Q.length){runId=latest;records=current.slice();pos=current.length;}
+else{runId=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);records=[];pos=0;}
+show("test");render();
+}
+function render(){
+if(pos>=Q.length){finish();return;}
+op=null;cross=null;$("answer").value="";started=Date.now();
+document.querySelectorAll("[data-op],[data-cross]").forEach(function(b){b.setAttribute("aria-pressed","false");});
+$("count").textContent="Question "+(pos+1)+" of "+Q.length;
+$("bar").style.width=String(pos/Q.length*100)+"%";
+$("story").textContent=Q[pos].story;
+$("question-error").textContent="";
+$("answer").focus();
+}
+document.querySelectorAll("[data-op]").forEach(function(b){b.onclick=function(){op=b.dataset.op;document.querySelectorAll("[data-op]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});};});
+document.querySelectorAll("[data-cross]").forEach(function(b){b.onclick=function(){cross=b.dataset.cross==="yes";document.querySelectorAll("[data-cross]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});};});
+function submit(){
+var raw=$("answer").value.trim(),number=Number(raw);
+if(op===null||cross===null||raw===""||!Number.isInteger(number)||number<0||number>100){$("question-error").textContent="Please choose both options and enter a whole-number answer.";return;}
+var q=Q[pos],answer=q.op==="add"?q.a+q.b:q.a-q.b;
+var record={version:1,pupil:pupil,runId:runId,date:new Date().toISOString(),questionId:q.id,skill:q.skill,a:q.a,b:q.b,operation:q.op,crosses:q.cross,expected:answer,chosenOperation:op,chosenCross:cross,firstAnswer:number,operationCorrect:op===q.op,crossCorrect:cross===q.cross,answerCorrect:number===answer,seconds:Math.max(1,Math.round((Date.now()-started)/1000))};
+records.push(record);var stored=read();
+if(!stored.some(function(r){return r.runId===runId&&r.questionId===q.id;})){stored.push(record);save(stored);}
+pos++;if(pos<Q.length){render();}else finish();
+}
+function csvCell(v){var s=String(v===undefined?"":v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+var FIELDS=["version","pupil","runId","date","questionId","skill","a","b","operation","crosses","expected","chosenOperation","chosenCross","firstAnswer","operationCorrect","crossCorrect","answerCorrect","seconds"];
+function csv(rows){return FIELDS.join(",")+"\r\n"+rows.map(function(r){return FIELDS.map(function(f){return csvCell(r[f]);}).join(",");}).join("\r\n");}
+function download(){
+var out=records.slice().sort(function(a,b){return a.questionId.localeCompare(b.questionId);});
+var blob=new Blob(["\uFEFF"+csv(out)],{type:"text/csv;charset=utf-8;"}),href=URL.createObjectURL(blob);
+var a=document.createElement("a");a.href=href;a.download="mrmajo-"+pupil+"-"+runId+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(href);},1000);
+}
+function finish(){
+show("finished");$("finished-code").textContent=pupil;
+$("save-status").textContent=storageOK?"Your answers have been saved in this browser. Download the CSV to give the results to your teacher.":"Browser storage was unavailable. Download the CSV now so your work is not lost.";
+}
+$("begin").onclick=begin;$("submit").onclick=submit;$("download").onclick=download;
+$("new").onclick=function(){pupil="";records=[];pos=0;$("pupil").value="";show("welcome");};
+$("answer").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();submit();}};
+read();
+})();
+</script></body></html>
