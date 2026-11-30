@@ -194,7 +194,7 @@ function populateVoices(){
  list.replaceChildren();
  const fallback=document.createElement('option');fallback.value='default';fallback.textContent='Device default';list.append(fallback);
  englishVoices.forEach(v=>{const item=document.createElement('option');item.value=voiceKey(v);item.textContent=voiceLocale(v.lang)+' — '+v.name;list.append(item);});
- const possible=[current,wanted,englishVoices.find(v=>/^en[-_]GB/i.test(v.lang))?voiceKey(englishVoices.find(v=>/^en[-_]GB/i.test(v.lang))):'','default'];
+ const possible=[wanted,current,englishVoices.find(v=>/^en[-_]GB/i.test(v.lang))?voiceKey(englishVoices.find(v=>/^en[-_]GB/i.test(v.lang))):'','default'];
  list.value=possible.find(k=>k && Array.from(list.options).some(o=>o.value===k))||'default';
  $('voice-hint').textContent=englishVoices.length?'Choose a voice and press Preview. Voices vary by device; your choice is saved on this device.':'No English voices are listed yet. Device default may still work. Try Preview.';
 }
