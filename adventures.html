@@ -191,7 +191,7 @@ for(var i=0;i<n;i++){
  var label=document.createElement("label");label.textContent="Pupil "+(i+1);
  var input=document.createElement("input");input.type="number";input.inputMode="numeric";input.min="0";input.max="100";input.setAttribute("aria-label","Pupil "+(i+1)+" answer");input.value=r[i]===undefined?"":r[i];input.id="answer"+i;label.htmlFor=input.id;
  var mark=document.createElement("span");mark.textContent="·";
- (function(index,el){el.addEventListener("input",function(){(answers[questionIndex]||(answers[questionIndex]=[]))[index]=el.value;feedback[questionIndex]=null;mark.textContent="·";});})(i,input);
+ (function(index,el,feedbackMark){el.addEventListener("input",function(){(answers[questionIndex]||(answers[questionIndex]=[]))[index]=el.value;feedback[questionIndex]=null;feedbackMark.textContent="·";feedbackMark.className="";});})(i,input,mark);
  line.appendChild(label);line.appendChild(input);line.appendChild(mark);$("answers").appendChild(line);
 }
 }
