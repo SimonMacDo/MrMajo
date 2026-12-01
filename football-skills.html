@@ -1,0 +1,165 @@
+<!doctype html><html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f3e9">
+<title>Mr Majo · Football Multiplication, Division & Fractions</title>
+<style>
+:root{--cream:#f8f3e9;--paper:#fffdfa;--ink:#273743;--teal:#236f78;--mint:#e2f1eb;--purple:#684b94;--lilac:#f1eafb;--line:#d9e4dd;--muted:#5e7378;--orange:#aa5a30}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:'Trebuchet MS',Verdana,Arial,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ec9f51;outline-offset:3px}.shell{max-width:1100px;margin:auto;padding:18px}.header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.header a{color:var(--teal);font-weight:900;text-decoration:none}.eyebrow{font-size:12px;letter-spacing:1px;color:var(--purple);font-weight:900;text-transform:uppercase}.headline{font-size:clamp(30px,5vw,46px);line-height:1.14;letter-spacing:-1.1px;margin:8px 0}.lead{font-size:17px;line-height:1.5;color:var(--muted);max-width:830px}.panel{border-radius:21px;background:var(--paper);border:1px solid var(--line);padding:clamp(16px,3vw,27px);margin-top:15px;box-shadow:0 8px 25px #38513a0d}.panel h2{margin:3px 0 15px;font-size:22px}.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mode{background:white;text-align:left;border:2px solid var(--line);border-radius:13px;padding:15px 17px;min-height:125px;color:var(--ink)}.mode[aria-pressed=true]{background:var(--mint);border-color:var(--teal)}.mode strong{display:block;font-size:19px;margin:5px 0}.mode small{display:block;line-height:1.45;font-size:13px;color:var(--muted)}.emoji{font-size:28px}.btn{padding:11px 14px;min-height:44px;border-radius:11px;border:1.5px solid #bad0c7;background:white;color:var(--ink);font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn.main{background:var(--teal);color:white;border-color:var(--teal)}.btn:disabled{opacity:.46;cursor:default}.row{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}.buttonrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.code{font-weight:900;font-size:19px;padding:10px;border:2px solid #bad0c7;border-radius:11px;max-width:200px;text-transform:uppercase;letter-spacing:1px}.fine{font-size:13px;line-height:1.5;color:var(--muted)}.flag{font-size:13px;color:#aa4b43;font-weight:900;min-height:17px}.pill{display:inline-block;padding:9px 13px;background:var(--lilac);color:var(--purple);border-radius:30px;font-size:13px;font-weight:900}.hidden{display:none!important}.progress{height:9px;background:#e5e3d9;border-radius:99px;overflow:hidden;margin:9px 0 13px}.progress div{height:100%;width:0;background:var(--teal);transition:width .2s}.stage{font-size:14px;color:var(--purple);font-weight:900}.task{background:var(--paper);padding:clamp(18px,4vw,33px);border:1px solid var(--line);border-radius:20px;margin-top:15px;min-height:365px}.story{font-size:clamp(23px,3.3vw,34px);line-height:1.45;font-weight:900;margin:15px 0}.answerbox{background:#f4f0e7;border-radius:13px;padding:18px;max-width:530px}.answerbox label{font-weight:900;display:block;margin-bottom:12px}.answerbox input{font-size:29px;font-weight:900;text-align:center;width:150px;border:2px solid #bad0c7;border-radius:9px;padding:9px}.equation{text-align:center;font-size:clamp(29px,4vw,45px);font-weight:900;margin:14px 0;line-height:1.4}.model{border:2px solid #bedad0;border-radius:14px;background:#edf5f0;padding:14px;margin:12px 0}.model h3{font-size:17px;color:var(--teal);margin:0 0 12px}.work{background:white;border-radius:11px;padding:14px;font-size:clamp(21px,3vw,30px);text-align:center;font-weight:900;line-height:1.5}.tip{padding:13px 15px;background:#fff0e1;color:#99572f;border-radius:11px;font-weight:900;line-height:1.5;margin-top:15px}.fractionrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.fractionitem{flex:1;min-width:170px;max-width:360px}.strip{width:100%;display:flex;border:2px solid #43867e;border-radius:6px;overflow:hidden;height:64px;background:#fff}.strip span{flex:1;border-right:2px solid #6b9a92}.strip span:last-child{border:0}.strip span.filled{background:#7dc4b6}.fractionname{text-align:center;font-weight:900;color:var(--teal);margin:6px 0}.fractionval{text-align:center;font-size:25px;font-weight:900}.fraction{display:inline-flex;flex-direction:column;text-align:center;line-height:1.07;vertical-align:middle;margin:0 4px}.fraction b:first-child{border-bottom:2px solid;padding:1px 4px 3px}.fraction b:last-child{padding:4px 4px 1px}.end{text-align:center;padding:30px 10px}.end h2{font-size:34px}.end .trophy{font-size:65px}.end .results{background:var(--mint);padding:17px;border-radius:12px;font-size:25px;font-weight:900;color:var(--teal);max-width:490px;margin:15px auto}.footer{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}@media(max-width:650px){.shell{padding:12px}.modes{grid-template-columns:1fr}.mode{min-height:97px}.task{min-height:310px}.buttonrow .btn{flex:1}.strip{height:48px}}@media(min-width:800px) and (max-height:650px){.task{min-height:220px;padding:14px}.story{font-size:26px;margin:8px 0}.model{margin:8px 0}.equation{margin:8px 0}}
+</style></head><body><div class="shell">
+<header class="header"><a href="hub.html">✳ Maths with Mr Majo</a><a class="btn" href="hub.html">← Main menu</a></header>
+<section id="chooser">
+<div class="eyebrow" style="margin-top:20px">Football · Maths Adventures</div><h1 class="headline">⚽ Football Maths Challenges</h1>
+<p class="lead">Four challenges with six football-themed questions each. Enter your pupil code, have a go independently, then reveal the method one step at a time.</p>
+<div class="panel"><h2>Choose a challenge</h2><div class="modes">
+<button type="button" class="mode" data-mode="multiply"><span class="emoji">✖️</span><strong>Two-digit multiplication</strong><small>2-digit × 1-digit · Groups and partitioning · Extension</small></button>
+<button type="button" class="mode" data-mode="divide"><span class="emoji">➗</span><strong>Two-digit division</strong><small>2-digit ÷ 1-digit · Equal sharing · No remainders · Extension</small></button>
+<button type="button" class="mode" data-mode="fractions"><span class="emoji">🥅</span><strong>Basic fractions</strong><small>Halves, quarters and thirds of collections</small></button>
+<button type="button" class="mode" data-mode="equivalent"><span class="emoji">🏆</span><strong>Equivalent fractions</strong><small>Fractions with the same value · Visual fraction strips</small></button>
+</div></div>
+<div class="panel"><h2>Get started</h2>
+<label for="pupil" style="display:block;font-size:14px;font-weight:900;margin-bottom:8px">Pupil code (not your name)</label>
+<input id="pupil" class="code" placeholder="P2-07" maxlength="12" autocomplete="off" spellcheck="false">
+<p class="fine">Use the code your teacher gives you. Your results stay on this device until you download them as a CSV file.</p>
+<div class="row"><span id="chosen" class="pill">Multiplication</span><button id="start" class="btn main">Start challenge →</button></div><div class="flag" id="welcome-error" role="status"></div>
+</div>
+</section>
+<section id="session" class="hidden">
+<div class="row"><div><div class="eyebrow" id="count">Question 1 of 6</div><h1 id="heading" style="font-size:clamp(23px,3.6vw,36px);margin:4px 0">Football Challenge</h1></div><div class="buttonrow"><button class="btn" id="speak">🔊 Read</button><button class="btn" id="change">⚙ Change</button></div></div>
+<div class="fine" id="progresslabel">0 of 6 recorded</div><div class="progress"><div id="progress"></div></div>
+<div class="row"><span class="stage" id="stage">1 · Have a go</span><span class="pill" id="independent">Independent answer</span></div>
+<main class="task"><div class="eyebrow">FOOTBALL MATHS</div><p class="story" id="story"></p><div id="workarea"></div></main>
+<div class="row" style="margin-top:14px"><span class="fine">First attempt is saved before hints appear.</span><div class="buttonrow"><button id="previous" class="btn">← Back</button><button id="next" class="btn main">Save answer →</button></div></div><div id="error" class="flag" role="status"></div>
+</section>
+<section id="done" class="hidden"><div class="panel end"><div class="trophy">🏆</div><h2>Challenge complete!</h2>
+<p class="lead" style="margin:0 auto">Your teacher can use your first answers to plan what to practise next.</p>
+<div id="score" class="results">—</div><p class="fine">Download your CSV and give it to your teacher. It does not automatically synchronise between devices.</p>
+<div class="buttonrow" style="justify-content:center"><button id="download" class="btn main">Download results CSV</button><button id="again" class="btn">Another challenge</button><a class="btn" href="hub.html">Main menu</a></div>
+<div id="export-error" class="flag"></div></div></section>
+<footer class="footer">Pupil codes only · Results stay in this browser until exported · No data is sent to GitHub</footer>
+</div>
+<script>
+(function(){"use strict";
+const $=x=>document.getElementById(x);
+const MODES={multiply:"Two-digit multiplication",divide:"Two-digit division",fractions:"Basic fractions",equivalent:"Equivalent fractions"};
+const QUESTIONS={
+multiply:[
+{id:"M01",a:24,b:3,story:"Each of 3 football teams collected 24 stickers. How many stickers did they collect altogether?"},
+{id:"M02",a:32,b:2,story:"Two football clubs each sold 32 match tickets. How many tickets did they sell altogether?"},
+{id:"M03",a:16,b:4,story:"Each of 4 training groups used 16 cones. How many cones did they use in all?"},
+{id:"M04",a:23,b:3,story:"Three players each collected 23 football cards. How many cards did they collect altogether?"},
+{id:"M05",a:28,b:3,story:"Each of 3 football teams brought 28 water bottles. How many bottles were there altogether?"},
+{id:"M06",a:14,b:5,story:"Five teams each had 14 training bibs. How many bibs did they have altogether?"}
+],
+divide:[
+{id:"D01",a:48,b:4,part:40,story:"The coach shared 48 football cards equally among 4 players. How many did each player receive?"},
+{id:"D02",a:72,b:3,part:60,story:"The club shared 72 training cones equally among 3 groups. How many cones did each group receive?"},
+{id:"D03",a:84,b:4,part:80,story:"The school shared 84 match tickets equally between 4 classes. How many tickets did each class get?"},
+{id:"D04",a:96,b:3,part:90,story:"Three teams shared 96 football stickers equally. How many stickers did each team receive?"},
+{id:"D05",a:63,b:3,part:60,story:"The club packed 63 water bottles equally into 3 crates. How many bottles went in each crate?"},
+{id:"D06",a:56,b:4,part:40,story:"The coach shared 56 training bibs equally among 4 teams. How many bibs did each team receive?"}
+],
+fractions:[
+{id:"F01",n:1,d:2,total:16,story:"The club sold 16 match tickets. Half were for the home team. How many were for the home team?"},
+{id:"F02",n:1,d:4,total:20,story:"There are 20 training cones. One quarter are red. How many cones are red?"},
+{id:"F03",n:1,d:3,total:18,story:"A collector has 18 football cards. One third show goalkeepers. How many cards show goalkeepers?"},
+{id:"F04",n:3,d:4,total:16,story:"There are 16 football stickers. Three quarters show players. How many stickers show players?"},
+{id:"F05",n:2,d:3,total:21,story:"A football team has 21 water bottles. Two thirds are blue. How many blue bottles are there?"},
+{id:"F06",n:1,d:4,total:28,story:"A club has 28 supporter flags. One quarter are green. How many green flags are there?"}
+],
+equivalent:[
+{id:"E01",n:1,d:2,target:4,story:"Half of a football supporter flag is blue. If the flag is divided into 4 equal parts, how many parts would be blue?"},
+{id:"E02",n:2,d:4,target:8,story:"Two quarters of a practice pitch are marked out. If the pitch is divided into 8 equal parts, how many parts cover the same area?"},
+{id:"E03",n:1,d:3,target:6,story:"One third of a football banner is red. If the banner is divided into 6 equal parts, how many parts would be red?"},
+{id:"E04",n:2,d:3,target:9,story:"Two thirds of a club flag are yellow. If the flag is divided into 9 equal parts, how many parts would be yellow?"},
+{id:"E05",n:3,d:4,target:8,story:"Three quarters of the training pitch are wet. If the pitch is divided into 8 equal parts, how many parts cover the wet area?"},
+{id:"E06",n:2,d:5,target:10,story:"Two fifths of a football banner are green. If the banner is divided into 10 equal parts, how many parts would be green?"}
+]
+};
+const STORE="mrmajo.football.skills.v1";
+const COLS=["version","pupil","runId","date","mode","questionId","firstAnswer","expected","correct","seconds","numberA","numberB","numerator","denominator","targetDenominator"];
+let mode="multiply",pupil="",run="",position=0,step=0,started=0,records=[];
+function show(id){["chooser","session","done"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function select(){document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));$("chosen").textContent=MODES[mode];}
+function answer(q){return mode==="multiply"?q.a*q.b:mode==="divide"?q.a/q.b:mode==="fractions"?q.total/q.d*q.n:q.n*q.target/q.d;}
+function frac(n,d){return '<span class="fraction"><b>'+n+'</b><b>'+d+'</b></span>';}
+function strip(n,d,label){
+ let cells="";for(let i=0;i<d;i++)cells+='<span class="'+(i<n?"filled":"")+'"></span>';
+ return '<div class="fractionitem"><div class="fractionname">'+label+'</div><div class="strip" role="img" aria-label="'+n+' of '+d+' equal parts shaded">'+cells+'</div><div class="fractionval">'+frac(n,d)+'</div></div>';
+}
+function worked(q,s){
+ let equation="",inside="",title="",tip="";
+ if(mode==="multiply"){
+  const ten=q.a-q.a%10,one=q.a%10;
+  title=["","Equal groups","Partition the number","Multiply both parts","Add the products"][s];
+  equation=s===1?q.a+" × "+q.b+" = ?":s===2?ten+" + "+one+" = "+q.a:s===3?ten*q.b+" + "+one*q.b+" = ?":q.a+" × "+q.b+" = "+answer(q);
+  inside=s===1?q.b+" groups of "+q.a:s===2?"("+ten+" × "+q.b+") + ("+one+" × "+q.b+")":s===3?ten+" × "+q.b+" = "+ten*q.b+"; "+one+" × "+q.b+" = "+one*q.b:ten*q.b+" + "+one*q.b+" = "+answer(q);
+  tip=["","Multiplication means equal groups.","Split "+q.a+" into tens and ones.","Multiply the tens and the ones separately.","Combine the two products."][s];
+ }else if(mode==="divide"){
+  const a=q.part,b=q.a-q.part;
+  title=["","Share equally","Split into friendly parts","Divide each part","Combine the parts"][s];
+  equation=s===1?q.a+" ÷ "+q.b+" = ?":s===2?a+" + "+b+" = "+q.a:s===3?a/q.b+" + "+b/q.b+" = ?":q.a+" ÷ "+q.b+" = "+answer(q);
+  inside=s===1?q.a+" shared into "+q.b+" equal groups":s===2?"("+a+" ÷ "+q.b+") + ("+b+" ÷ "+q.b+")":s===3?a+" ÷ "+q.b+" = "+a/q.b+"; "+b+" ÷ "+q.b+" = "+b/q.b:a/q.b+" + "+b/q.b+" = "+answer(q);
+  tip=["","Divide means share into equal groups.","Use parts that are easy to share equally.","Divide each part by "+q.b+".","Add the amounts in one group."][s];
+ }else if(mode==="fractions"){
+  const each=q.total/q.d;
+  title=["","Look at the fraction","Share into equal parts","Find one part","Count the chosen parts"][s];
+  equation=s===1?frac(q.n,q.d)+" of "+q.total+" = ?":s===2?q.total+" ÷ "+q.d+" = ?":s===3?q.total+" ÷ "+q.d+" = "+each:q.n+" × "+each+" = "+answer(q);
+  inside='<div class="fractionrow">'+strip(q.n,q.d,"Chosen parts")+'</div><div class="fine" style="text-align:center">'+(s<3?"The denominator tells you how many equal groups.":s===3?"Each group has "+each+".":q.n+" parts of "+each+" = "+answer(q)+".")+'</div>';
+  tip=["","What does the denominator tell us?","Share "+q.total+" into "+q.d+" equal groups.","Work out how many are in one group.","Take "+q.n+" group(s)."][s];
+ }else{
+  const k=q.target/q.d,result=answer(q);
+  title=["","The same shaded amount","Compare the strips","Multiply both parts","Equivalent fractions"][s];
+  equation=s===1?frac(q.n,q.d)+" = ?/"+q.target:s===2?frac(q.n,q.d)+" = ?/"+q.target:s===3?"× "+k+" on top and bottom":frac(q.n,q.d)+" = "+frac(result,q.target);
+  inside='<div class="fractionrow">'+strip(q.n,q.d,"Original fraction")+strip(result,q.target,"Same shaded area")+'</div>';
+  tip=["","Equivalent fractions show the same amount.","The strips are equally long, even when divided differently.","Each old part has been split into "+k+" smaller parts.","Multiply numerator and denominator by "+k+"."][s];
+ }
+ return '<div class="equation">'+equation+'</div><div class="model"><h3>'+title+'</h3><div class="work">'+inside+'</div></div><div class="tip">'+tip+'</div>';
+}
+function readSaved(){try{const x=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(x)?x:[];}catch(e){return [];}}
+function persist(){
+ try{const stored=readSaved(),seen=new Set(stored.map(r=>r.runId+"|"+r.questionId));for(const r of records)if(!seen.has(r.runId+"|"+r.questionId))stored.push(r);localStorage.setItem(STORE,JSON.stringify(stored));return true;}catch(e){return false;}
+}
+function render(){
+ const q=QUESTIONS[mode][position];$("count").textContent="QUESTION "+(position+1)+" OF 6";
+ $("heading").textContent="⚽ "+MODES[mode];$("progresslabel").textContent=records.length+" of 6 first attempts recorded";
+ $("progress").style.width=(100*(position+step/5)/6)+"%";
+ $("stage").textContent=(step+1)+" · "+["Independent answer","Find the maths","Use a model","Work it out","Check together"][step];
+ $("independent").textContent=step===0?"First attempt":step===4?"Final answer":"Step-by-step";
+ $("story").textContent=q.story;$("previous").disabled=step===0;
+ $("next").textContent=step===0?"Save answer →":step===4?(position===5?"Finish challenge →":"Next question →"):"Reveal next step →";
+ if(step===0){$("workarea").innerHTML='<div class="answerbox"><label for="input-answer">My answer (whole number)</label><input id="input-answer" type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="?" autocomplete="off"><p class="fine">Work it out before seeing the method.</p></div>';$("input-answer").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();next();}};}
+ else{$("workarea").innerHTML=worked(q,step)+(step===4?'<p class="pill">First answer: '+records[position].firstAnswer+' · '+(records[position].correct?"Correct ✓":"Check the method and try again tomorrow")+'</p>':"");}
+ $("error").textContent="";
+}
+function next(){
+ if(step===0){
+  const raw=$("input-answer").value.trim(),num=Number(raw);
+  if(raw===""||!Number.isInteger(num)||num<0||num>999){$("error").textContent="Enter a whole-number answer before seeing the method.";return;}
+  const q=QUESTIONS[mode][position],expect=answer(q);
+  records.push({version:1,pupil:pupil,runId:run,date:new Date().toISOString(),mode:mode,questionId:q.id,firstAnswer:num,expected:expect,correct:num===expect,seconds:Math.max(1,Math.round((Date.now()-started)/1000)),numberA:q.a??q.total??"",numberB:q.b??"",numerator:q.n??"",denominator:q.d??"",targetDenominator:q.target??""});
+  persist();
+ }
+ if(step<4)step++;else if(position<5){position++;step=0;started=Date.now();}else{finish();return;}
+ render();
+}
+function back(){if(step<=1){$("error").textContent="The first answer has been saved. Continue to see the method.";return;}step--;render();}
+function start(){
+ const id=$("pupil").value.trim().toUpperCase();
+ if(!/^[A-Z0-9_-]{2,12}$/.test(id)){$("welcome-error").textContent="Enter your teacher-assigned pupil code (2–12 letters, numbers or hyphens).";return;}
+ pupil=id;run=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
+ position=0;step=0;records=[];started=Date.now();$("welcome-error").textContent="";show("session");render();window.scrollTo(0,0);
+}
+function finish(){persist();show("done");$("score").textContent=records.filter(r=>r.correct).length+" / 6 correct first answers";$("export-error").textContent="";window.scrollTo(0,0);}
+function csvValue(v){const t=String(v??"");return /[",\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;}
+function download(){
+ try{const lines=[COLS.join(","),...records.map(r=>COLS.map(k=>csvValue(r[k])).join(","))].join("\r\n");
+ const url=URL.createObjectURL(new Blob(["\uFEFF"+lines],{type:"text/csv;charset=utf-8;"}));
+ const link=document.createElement("a");link.href=url;link.download="mrmajo-"+mode+"-"+pupil+"-"+run+".csv";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ catch(e){$("export-error").textContent="Could not export results. Please try another browser.";}
+}
+function again(){show("chooser");records=[];select();window.scrollTo(0,0);}
+function speak(){if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(QUESTIONS[mode][position].story);u.lang="en-GB";u.rate=.87;window.speechSynthesis.speak(u);}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;select();});
+$("start").onclick=start;$("next").onclick=next;$("previous").onclick=back;$("change").onclick=again;$("again").onclick=again;$("download").onclick=download;$("speak").onclick=speak;
+const requested=new URLSearchParams(location.search).get("mode");if(Object.prototype.hasOwnProperty.call(MODES,requested))mode=requested;select();
+})();
+</script></body></html>
