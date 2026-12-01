@@ -1,0 +1,159 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f3e9">
+<title>Mr Majo · Football Maths Teacher Report</title><style>
+:root{--cream:#f8f3e9;--paper:#fffdfa;--teal:#236f78;--ink:#29383f;--muted:#5e7378;--line:#d9e4dc;--mint:#e5f2eb;--red:#a74840}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:'Trebuchet MS',Verdana,Arial,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e6a158;outline-offset:2px}.shell{max-width:1240px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.top a{color:var(--teal);font-weight:900;text-decoration:none}h1{font-size:clamp(29px,5vw,43px);margin:16px 0 10px;letter-spacing:-1px}h2{font-size:21px}.lead{font-size:16px;color:var(--muted);line-height:1.5;max-width:950px}.panel{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:19px;margin:14px 0}.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.btn{border-radius:10px;border:1.5px solid #bfd4ca;background:white;min-height:43px;padding:10px 13px;color:var(--ink);font-weight:900}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn.danger{color:var(--red)}.note{font-size:13px;line-height:1.55;color:var(--muted)}.warn{font-size:13px;line-height:1.5;background:#fff0df;color:#89562c;padding:13px;border-radius:11px}.status{font-weight:900;color:var(--teal);min-height:18px;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:var(--mint);border-radius:12px;padding:15px}.stat strong{font-size:29px;display:block;color:var(--teal)}.stat span{font-size:12px;color:#426c68;font-weight:900}.tablewrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:11px}table{border-collapse:collapse;width:100%;min-width:860px;font-size:13px}td,th{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#eaf3ed;color:#365f61;font-size:12px}tr:last-child td{border-bottom:0}.score{border-radius:8px;padding:4px 7px;font-weight:900;display:inline-block;white-space:nowrap}.score.good{background:#e1f0e6;color:#236d48}.score.watch{background:#fff0df;color:#935526}.score.help{background:#fce8e5;color:#a04841}.score.partial{background:#edece7;color:#667673}.next{font-weight:900;color:#92562e;line-height:1.4}.details{background:white;padding:15px;border:1px solid var(--line);border-radius:12px;margin-top:10px}.details summary{cursor:pointer;font-weight:900;color:var(--teal)}.empty{text-align:center;padding:28px;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:12px;margin:19px 0}@media(max-width:670px){.shell{padding:12px}.panel{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div class="shell">
+<header class="top"><a href="hub.html">✳ Maths with Mr Majo</a><a href="football-skills.html">⚽ Open pupil challenge</a></header>
+<h1>⚽ Football Maths · Teacher Report</h1>
+<p class="lead">Import pupil CSV results from multiplication, division, basic fractions and equivalent fractions. Compare first-attempt accuracy and inspect precisely which questions caused difficulty.</p>
+<div class="panel"><h2>Import first-attempt data</h2>
+<div class="actions"><input id="files" type="file" multiple accept=".csv,text/csv" aria-label="Choose pupil CSV files"><button class="btn primary" id="import">Import CSV files</button></div>
+<p class="note">On each pupil's device, complete a challenge and choose <b>Download results CSV</b>. Select the collected CSVs here. You may import several at once; duplicate question records are ignored.</p>
+<div class="status" role="status" id="status"></div>
+<div class="actions"><button id="summary" class="btn">Export teacher summary</button><button id="all" class="btn">Export all question data</button><button id="clear" class="btn danger">Clear browser data</button></div>
+<p class="warn"><b>Data protection:</b> Only use school-assigned codes, not pupil names. Imported data stays in this browser, is not synchronised and is not encrypted. Keep the teacher device and CSV exports secure, in accordance with school requirements. No pupil data is uploaded to GitHub.</p>
+</div>
+<div class="panel"><h2>Class overview</h2>
+<div class="stats"><div class="stat"><strong id="pupils">0</strong><span>Unique pupil codes</span></div><div class="stat"><strong id="sessions">0</strong><span>Complete latest challenges</span></div><div class="stat"><strong id="attempts">0</strong><span>First-attempt answers</span></div><div class="stat"><strong id="accuracy">—</strong><span>Accuracy in latest challenges</span></div></div>
+<div id="skillgroups"></div>
+<p class="note">Flagged for support when a pupil answers 0–2 of 6 questions correctly. Scores of 3–4 suggest further checks; scores of 5–6 are encouraging but do not establish mastery. Incomplete sessions are shown but not classified.</p>
+</div>
+<div class="panel"><h2>Individual diagnostic overview</h2><p class="note">Shows the latest imported attempt for each pupil and challenge. Expand a pupil to see their errors by question.</p>
+<div id="table" class="tablewrap"><div class="empty">Import results to see progress.</div></div>
+<div id="details"></div></div>
+<div class="footer">Formative evidence only · Teacher-controlled CSV imports · No automatic cloud synchronisation</div>
+</div><script>
+(function(){"use strict";
+const $=id=>document.getElementById(id);
+const STORAGE="mrmajo.football.teacher.v1";
+const COLS=["version","pupil","runId","date","mode","questionId","firstAnswer","expected","correct","seconds","numberA","numberB","numerator","denominator","targetDenominator"];
+const MODES={multiply:"Multiplication",divide:"Division",fractions:"Basic fractions",equivalent:"Equivalent fractions"};
+const NEXT={
+multiply:"Practise equal groups, arrays and partitioning 2-digit numbers into tens and ones.",
+divide:"Practise equal sharing and splitting into friendly multiples of the divisor.",
+fractions:"Model equal parts, then find one part before counting several parts.",
+equivalent:"Match shaded fraction strips; multiply numerator and denominator by the same number."
+};
+let records=[];
+function html(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function toBool(x){return x==="true"?true:x==="false"?false:null;}
+function normalize(raw){
+const r={...raw};for(const k of ["version","firstAnswer","expected","seconds"])r[k]=Number(r[k]);
+for(const k of ["numberA","numberB","numerator","denominator","targetDenominator"])r[k]=r[k]===""?null:Number(r[k]);
+r.correct=toBool(r.correct);return r;
+}
+function verify(r){
+if(r.version!==1||!(/^[A-Z0-9_-]{2,12}$/.test(r.pupil||""))||!(/^[a-zA-Z0-9-]{5,40}$/.test(r.runId||""))||!Object.prototype.hasOwnProperty.call(MODES,r.mode)||isNaN(Date.parse(r.date||"")))return false;
+const prefix={multiply:"M",divide:"D",fractions:"F",equivalent:"E"}[r.mode];
+if(!new RegExp("^"+prefix+"0[1-6]$").test(r.questionId))return false;
+if(!Number.isInteger(r.firstAnswer)||r.firstAnswer<0||r.firstAnswer>999||!Number.isInteger(r.expected)||r.expected<1||r.expected>100||typeof r.correct!=="boolean")return false;
+if(!Number.isInteger(r.seconds)||r.seconds<1||r.seconds>9999)return false;
+let expect=NaN;
+if(r.mode==="multiply")expect=r.numberA*r.numberB;
+else if(r.mode==="divide")expect=r.numberA/r.numberB;
+else if(r.mode==="fractions")expect=r.numberA/r.denominator*r.numerator;
+else expect=r.numerator*r.targetDenominator/r.denominator;
+return Number.isInteger(expect)&&expect===r.expected&&r.correct===(r.firstAnswer===expect);
+}
+function parseCSV(src){
+const data=[];let row=[],cell="",quoted=false;src=src.replace(/^\uFEFF/,"");
+for(let i=0;i<src.length;i++){
+const c=src[i];
+if(quoted){if(c==='"'&&src[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}
+else if(c==='"')quoted=true;else if(c===","){row.push(cell);cell="";}
+else if(c==="\n"||c==="\r"){if(c==="\r"&&src[i+1]==="\n")i++;row.push(cell);if(row.some(v=>v!==""))data.push(row);row=[];cell="";}
+else cell+=c;
+}
+if(quoted)throw Error("Unclosed CSV quote");
+if(cell!==""||row.length){row.push(cell);data.push(row);}return data;
+}
+function recordKey(r){return r.pupil+"|"+r.runId+"|"+r.questionId;}
+function ingest(src){
+const lines=parseCSV(src);if(lines.length<2)throw Error("Empty CSV");
+const cols=lines.shift();if(COLS.some(k=>!cols.includes(k)))throw Error("Not a football skills results CSV");
+let added=0,skipped=0;const seen=new Set(records.map(recordKey));
+for(const cells of lines){
+if(cells.length!==cols.length){skipped++;continue;}
+const raw={};cols.forEach((k,i)=>raw[k]=cells[i]);const r=normalize(raw);
+if(!verify(r)){skipped++;continue;}
+if(!seen.has(recordKey(r))){records.push(r);seen.add(recordKey(r));added++;}
+}
+return {added,skipped};
+}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(records));}catch(e){$("status").textContent="Could not save in browser. Export a backup now."}}
+function read(){try{const data=JSON.parse(localStorage.getItem(STORAGE)||"[]");return Array.isArray(data)?data.filter(verify):[];}catch(e){return [];}}
+function mostRecent(){
+const result={};
+for(const r of records){if(!result[r.pupil])result[r.pupil]={};if(!result[r.pupil][r.mode])result[r.pupil][r.mode]={};if(!result[r.pupil][r.mode][r.runId])result[r.pupil][r.mode][r.runId]=[];result[r.pupil][r.mode][r.runId].push(r);}
+const selected={};for(const pupil of Object.keys(result)){
+selected[pupil]={};for(const mode of Object.keys(result[pupil])){
+const sessions=Object.values(result[pupil][mode]);
+sessions.sort((a,b)=>Math.max(...b.map(x=>Date.parse(x.date)))-Math.max(...a.map(x=>Date.parse(x.date))));
+selected[pupil][mode]=sessions[0].slice().sort((a,b)=>a.questionId.localeCompare(b.questionId));
+}
+}
+return selected;
+}
+function pill(rs){if(!rs)return '<span class="score partial">—</span>';
+const good=rs.filter(x=>x.correct).length,total=rs.length;
+const cls=total<6?"partial":good<=2?"help":good<=4?"watch":"good";
+return '<span class="score '+cls+'">'+good+"/"+total+'</span>';}
+function nextSteps(per){
+const weak=Object.keys(MODES).filter(k=>per[k]&&per[k].length===6&&per[k].filter(x=>x.correct).length<=2);
+if(weak.length)return NEXT[weak[0]];
+const developing=Object.keys(MODES).filter(k=>per[k]&&per[k].length===6&&per[k].filter(x=>x.correct).length<=4);
+if(developing.length)return "Recheck "+MODES[developing[0]].toLowerCase()+" with another short task.";
+if(Object.values(per).some(rs=>rs.length<6))return "Finish the challenge before drawing conclusions.";
+return "No clear difficulty in completed challenges; extend and recheck.";
+}
+function display(){
+const current=mostRecent(),pupils=Object.keys(current).sort(),sessions=pupils.flatMap(p=>Object.values(current[p])),all=sessions.flat(),completed=sessions.filter(rs=>rs.length===6);
+$("pupils").textContent=pupils.length;$("sessions").textContent=completed.length;$("attempts").textContent=all.length;
+$("accuracy").textContent=all.length?Math.round(100*all.filter(x=>x.correct).length/all.length)+"%":"—";
+$("skillgroups").innerHTML='<h2 style="margin-top:25px">Pupils potentially needing support</h2><div class="stats">'+Object.keys(MODES).map(k=>{
+let need=pupils.filter(p=>current[p][k]&&current[p][k].length===6&&current[p][k].filter(x=>x.correct).length<=2).length;
+return '<div class="stat"><strong>'+need+'</strong><span>'+html(MODES[k])+'</span></div>';
+}).join("")+'</div>';
+if(!pupils.length){$("table").innerHTML='<div class="empty">Import results to see progress.</div>';$("details").innerHTML="";return;}
+let table='<table><thead><tr><th>Pupil code</th><th>Multiplication</th><th>Division</th><th>Basic fractions</th><th>Equivalent fractions</th><th>Suggested next step</th></tr></thead><tbody>';
+for(const pupil of pupils){
+const data=current[pupil];
+table+='<tr><td><b>'+html(pupil)+'</b></td>'+Object.keys(MODES).map(m=>'<td>'+pill(data[m])+'</td>').join("")+'<td class="next">'+html(nextSteps(data))+'</td></tr>';
+}
+$("table").innerHTML=table+'</tbody></table>';
+let details='<h2 style="margin:25px 0 12px">Question-by-question evidence</h2>';
+for(const pupil of pupils){
+details+='<div class="details"><details><summary>'+html(pupil)+' · Detailed first attempts</summary><div class="tablewrap"><table><thead><tr><th>Topic</th><th>Question</th><th>First answer</th><th>Expected</th><th>Correct?</th><th>Seconds</th></tr></thead><tbody>';
+for(const mode of Object.keys(MODES))for(const r of current[pupil][mode]||[]){
+details+='<tr><td>'+html(MODES[mode])+'</td><td>'+html(r.questionId)+'</td><td>'+r.firstAnswer+'</td><td>'+r.expected+'</td><td>'+(r.correct?"✓":"✗")+'</td><td>'+r.seconds+'</td></tr>';
+}
+details+='</tbody></table></div></details></div>';
+}
+$("details").innerHTML=details;
+}
+function quote(v){const s=String(v===null||v===undefined?"":v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function exportCSV(name,columns,data){
+const content=[columns,...data].map(row=>row.map(quote).join(",")).join("\r\n");
+const url=URL.createObjectURL(new Blob(["\uFEFF"+content],{type:"text/csv;charset=utf-8;"}));
+const link=document.createElement("a");link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportSummary(){
+const current=mostRecent(),columns=["Pupil code","Multiplication","Division","Basic fractions","Equivalent fractions","Suggested next step"];
+const data=Object.keys(current).sort().map(p=>{
+const rs=current[p],values=Object.keys(MODES).map(k=>rs[k]?rs[k].filter(r=>r.correct).length+"/"+rs[k].length:"—");
+return [p,...values,nextSteps(rs)];
+});
+exportCSV("mrmajo-football-skills-summary.csv",columns,data);
+}
+$("import").onclick=async()=>{
+const files=$("files").files;if(!files.length){$("status").textContent="Select the pupils' CSV files first.";return;}
+let added=0,skipped=0,fail=[];
+for(const f of files){try{const r=ingest(await f.text());added+=r.added;skipped+=r.skipped;}catch(e){fail.push(f.name+": "+e.message);}}
+save();display();$("status").textContent=added+" new answers imported, "+skipped+" invalid rows skipped. "+fail.join(" | ");$("files").value="";
+};
+$("summary").onclick=exportSummary;
+$("all").onclick=()=>exportCSV("mrmajo-football-skills-all.csv",COLS,records.map(r=>COLS.map(k=>r[k])));
+$("clear").onclick=()=>{if(!confirm("Clear the imported pupil data from this browser? Export a backup first."))return;records=[];try{localStorage.removeItem(STORAGE);}catch(e){}display();$("status").textContent="Local football maths records cleared.";};
+records=read();display();
+})();
+</script></body></html>
