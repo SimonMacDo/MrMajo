@@ -283,7 +283,7 @@ stopClock();session=null;focused=false;document.body.classList.remove("focus");$
 }
 function speak(){
 if(!session||!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;
-var p=current(),spoken=p.scene[0]+" had "+p.a+" "+p.scene[1]+". "+p.scene[0]+" "+(p.type==="add"?p.scene[2]+" "+p.b+" more "+p.scene[1]:p.scene[3]+" "+p.b+" "+p.scene[1])+". How many "+p.scene[1]+(p.type==="add"?" are there now?":" were left?");
+var p=current(),spoken=makeStory(p,false); // Read the exact same word-problem text that appears on screen, including football-specific stories.
 if(step>0)spoken+=" "+p.a+" "+(p.type==="add"?"plus":"minus")+" "+p.b+". "+tip(p,step);
 window.speechSynthesis.cancel();var utter=new SpeechSynthesisUtterance(spoken);
 var voices=window.speechSynthesis.getVoices(),v=voices.find(function(v){return /^en[-_]GB/i.test(v.lang);})||voices.find(function(v){return /^en/i.test(v.lang);});
